@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Kuschelwiese</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#4a3b35; --cream:#fff8ec; --coral:#ff8f7a; --leaf:#5fae57; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; overscroll-behavior:none; }
+  body {
+    font-family:"Baloo 2", ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+    color:var(--ink); user-select:none; -webkit-user-select:none;
+    background:
+      radial-gradient(circle at 12% 18%, #fff 0 3px, transparent 4px),
+      radial-gradient(circle at 82% 9%, #ffe17a 0 3px, transparent 4px),
+      radial-gradient(circle at 68% 72%, #fff 0 3px, transparent 4px),
+      radial-gradient(circle at 24% 86%, #ffc1d6 0 3px, transparent 4px),
+      radial-gradient(circle at 92% 48%, #fff 0 2px, transparent 3px),
+      linear-gradient(180deg,#cdeeb0,#a9db8c);
+    background-size:230px 260px,270px 210px,190px 240px,250px 230px,170px 190px,100% 100%;
+  }
+  #app { height:100dvh; max-width:560px; margin:0 auto; display:flex; flex-direction:column; align-items:center; padding:8px 12px 10px; gap:8px; }
+  header { width:100%; display:flex; align-items:center; gap:8px; }
+  h1 { font-size:24px; line-height:1; margin:0; font-weight:800; color:#3d7a3a; text-shadow:0 2px 0 #fff8; flex:1; }
+  h1 small { display:block; font-size:13px; font-weight:700; color:#5d8f55; margin-top:3px; }
+  .btn { font:inherit; font-weight:700; color:var(--ink); background:var(--cream); border:0; border-radius:14px; height:42px; min-width:42px; padding:0 12px; font-size:18px; box-shadow:0 3px 0 #0002; cursor:pointer; }
+  .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #0002; }
+  .btn.big { background:var(--coral); color:#fff; font-size:20px; height:50px; padding:0 26px; border-radius:18px; }
+  #wishes { width:100%; display:flex; flex-wrap:wrap; gap:5px; justify-content:center; min-height:28px; flex:none; }
+  .chip { display:flex; align-items:center; gap:5px; background:var(--cream); border-radius:999px; padding:1px 8px 1px 2px; font-size:13px; font-weight:700; line-height:1; box-shadow:0 2px 0 #0001; transition:background .2s; }
+  .chip svg { width:24px; height:24px; overflow:visible; flex:none; }
+  .chip svg.ti { width:17px; height:17px; }
+  .chip.ok { background:#d9f5c6; } .chip.bad { background:#ffd6cf; }
+  .chip .st { font-size:13px; width:12px; text-align:center; }
+  #hint { flex:none; font-size:14px; font-weight:700; color:#4f7f49; text-align:center; min-height:20px; line-height:1.2; }
+  #boardWrap { flex:none; padding:10px; background:var(--coral); border-radius:24px; box-shadow:0 6px 0 #d96d5a, 0 12px 18px #0002; position:relative; }
+  #boardWrap::before { content:""; position:absolute; inset:4px; border:2px dashed #fff9; border-radius:20px; pointer-events:none; }
+  #board { position:relative; }
+  #board > svg.bg { position:absolute; inset:0; width:100%; height:100%; border-radius:12px; }
+  #ghost, #badges, #placed { position:absolute; inset:0; pointer-events:none; }
+  #badges { z-index:5; } #ghost { z-index:1; } #placed { z-index:2; }
+  .gcell { position:absolute; border-radius:22%; background:#7bd66a99; box-shadow:inset 0 0 0 3px #fff; }
+  .badge { position:absolute; width:26%; height:26%; background:#fffd; border-radius:50%; box-shadow:0 1px 2px #0003; opacity:0; transition:opacity .15s; }
+  .badge.on { opacity:1; }
+  .badge svg { width:100%; height:100%; display:block; }
+  #tray { flex:1; width:100%; min-height:90px; overflow:auto; display:flex; flex-wrap:wrap; gap:14px 16px; align-content:safe center; justify-content:center; align-items:center; padding:12px 8px; background:#ffffff55; border-radius:22px; }
+  .slot { position:relative; flex:none; }
+  .piece { position:absolute; left:0; top:0; pointer-events:none; touch-action:none; }
+  .piece svg { display:block; overflow:visible; touch-action:none; }
+  .piece .hit { pointer-events:auto; cursor:grab; touch-action:none; }
+  .piece.dragging { position:fixed; z-index:50; filter:drop-shadow(0 10px 8px #0004); }
+  .piece.dragging svg { transform:scale(1.04); }
+  .piece.pop svg { animation:pop .32s cubic-bezier(.3,1.6,.5,1); }
+  .piece.nope svg { animation:nope .3s; }
+  @keyframes pop { 0%{transform:scale(1.14,.86)} 55%{transform:scale(.95,1.05)} 100%{transform:scale(1)} }
+  @keyframes nope { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  .overlay { position:fixed; inset:0; background:#3d5a3299; display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
+  .overlay.show { display:flex; }
+  .card { background:var(--cream); border-radius:28px; padding:22px 24px; text-align:center; max-width:360px; width:100%; box-shadow:0 8px 0 #0002; animation:pop .4s cubic-bezier(.3,1.6,.5,1); }
+  .card h2 { margin:0 0 4px; font-size:28px; color:#3d7a3a; }
+  .card p { margin:0 0 16px; font-size:17px; font-weight:500; }
+  .lvls { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:14px 0 16px; }
+  .lvls button { font:inherit; font-weight:800; font-size:19px; aspect-ratio:1; border:0; border-radius:14px; background:#fff; color:var(--ink); box-shadow:0 3px 0 #0002; cursor:pointer; }
+  .lvls button.done { background:#d9f5c6; } .lvls button.cur { outline:3px solid var(--coral); }
+  .zz { position:absolute; font-weight:800; color:#fff; text-shadow:0 1px 2px #0005; pointer-events:none; animation:zz 1.6s ease-out forwards; z-index:60; }
+  @keyframes zz { from{opacity:1; transform:translate(0,0) scale(.6)} to{opacity:0; transform:translate(14px,-46px) scale(1.3)} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Kuschelwiese<small id="lvlLabel"></small></h1>
+    <button class="btn" id="bSound" aria-label="Ton">♪</button>
+    <button class="btn" id="bReset" aria-label="Neu starten">↺</button>
+    <button class="btn" id="bLevels" aria-label="Level wählen">☰</button>
+  </header>
+  <div id="wishes"></div>
+  <div id="boardWrap"><div id="board"></div></div>
+  <div id="hint"></div>
+  <div id="tray"></div>
+</div>
+<div class="overlay" id="winOv"><div class="card">
+  <h2>Alle kuscheln! 💤</h2><p id="winTxt"></p>
+  <button class="btn big" id="bNext">Weiter</button>
+</div></div>
+<div class="overlay" id="lvlOv"><div class="card">
+  <h2>Level</h2><div class="lvls" id="lvls"></div>
+  <button class="btn" id="bClose">Schließen</button>
+</div></div>
+
+<script>
+/*LEVELS*/
+// Jede Ebene ist als Lösung notiert: ein Buchstabe pro Tier, GROSS = Kopf, # = Busch (kein Feld).
+// tiles: s = Sonnenfleck, w = Pfütze, k = Kissen
+const LETTERS = { k:'katze', a:'katze', f:'frosch', x:'fuchs', g:'pinguin', h:'hase', i:'igel', u:'kueken', d:'dackel', p:'panda', s:'schwein' };
+const LEVELS = [
+  { hint:'Zieh die Tiere auf die Decke. Antippen dreht sie.',
+    grid:['Aaa','Bbc','bbC'], map:{a:'dackel',b:'panda',c:'schwein'}, tiles:['...','...','...'] },
+  { hint:'Die Katze ist wählerisch: Ihr Kopf muss in die Sonne.',
+    grid:['Kkk','dPp','dpp','DSs'], tiles:['s..','...','..s','...'] },
+  { hint:'Der Frosch will mit dem Kopf in die Pfütze.',
+    grid:['Fffk','Hhfk','hpPK','hppI'], tiles:['w...','.s..','...s','....'] },
+  { hint:'Fuchs: Kopf aufs Kissen. Pinguin: bloß keine Sonne!',
+    grid:['Xxxd','gGxd','ggsD','gsSs'], tiles:['k..s','...s','..s.','....'] },
+  { hint:'Der Hase mag keine Stacheln – das Küken will zum Hasen.',
+    grid:['HhDI','hhdi','Updi','pPss','ppSs'], tiles:['....','....','....','....','....'] },
+  { grid:['KkkfF','xxkfg','Xxhfg','dUHGg','dDdsS'],
+    tiles:['s.s.w','.....','k....','.....','...s.'] },
+  { grid:['#Ppp#','IppFf','iidff','XxdKk','xxDk#'], tiles:['.....','...w.','.....','kw.s.','.....'] },
+  { grid:['GggHh','ggshh','KssSU','kkddD','xkffi','XxFfI'], tiles:['.....','.....','s.s..','....s','.....','k.w..'] },
+  { grid:['Kk#Ff','kaAff','xaagG','Xxpgg','dxpPg','Dddpp'], tiles:['s..w.','..s..','.....','k....','..s..','s....'] },
+  { grid:['Hhh#Ii','hUssii','KksSdD','kkffdx','ggFfdx','GggpPX'], tiles:['......','..s...','s....s','......','..w...','...s.k'] },
+];
+/*END*/
+
+// ---------- Tiere ----------
+const INK = '#2f2630';
+const SPECIES = {
+  katze:   { name:'Katze',   body:'#b9b4cc', line:'#6c6688', light:'#e9e5f3', wish:{t:'headOn', v:'s', text:'Kopf in die Sonne'} },
+  frosch:  { name:'Frosch',  body:'#86cf6e', line:'#3f8a3a', light:'#c9efb0', wish:{t:'headOn', v:'w', text:'Kopf in die Pfütze'} },
+  fuchs:   { name:'Fuchs',   body:'#f28c3a', line:'#a8521a', light:'#fff3e6', wish:{t:'headOn', v:'k', text:'Kopf aufs Kissen'} },
+  pinguin: { name:'Pinguin', body:'#46557e', line:'#262f4d', light:'#ffffff', paw:'#ffa63d', wish:{t:'avoid', v:'s', text:'Keine Sonne!'} },
+  hase:    { name:'Hase',    body:'#f7efe4', line:'#b39a82', light:'#ffffff', wish:{t:'notNear', v:'igel', text:'Nicht neben den Igel'} },
+  kueken:  { name:'Küken',   body:'#ffdc5e', line:'#c79a1e', light:'#fff3b8', paw:'#ffa63d', wish:{t:'near', v:'hase', text:'Neben den Hasen'} },
+  igel:    { name:'Igel',    body:'#8d6748', line:'#573a25', light:'#f0d6b5' },
+  dackel:  { name:'Dackel',  body:'#bf7a45', line:'#75431f', light:'#e6b88a' },
+  panda:   { name:'Panda',   body:'#fbfaf6', line:'#4a4750', light:'#35323b', dark:'#35323b' },
+  schwein: { name:'Schwein', body:'#f9b9c8', line:'#c26d86', light:'#ffdbe4', snout:'#f48fab' },
+};
+const mir = s => s + `<g transform="scale(-1 1)">${s}</g>`;
+const blush = (y=15,x=29) => mir(`<ellipse cx="${-x}" cy="${y}" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/>`);
+function eyes(mood, y=2, dx=17, col=INK, hi='#fff') {
+  if (mood === 'happy') return mir(`<path d="M${-dx-7} ${y} q7 8 14 0" fill="none" stroke="${col}" stroke-width="3.6" stroke-linecap="round"/>`);
+  let s = mir(`<circle cx="${-dx}" cy="${y}" r="${mood==='grumpy'?5.5:6.5}" fill="${col}"/><circle cx="${-dx+2}" cy="${y-2.2}" r="2.1" fill="${hi}"/>`);
+  if (mood === 'grumpy') s += mir(`<path d="M${-dx-9} ${y-14} L${-dx+7} ${y-8}" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`);
+  return s;
+}
+const mouth = (mood, y=17, w=5) => mood === 'grumpy'
+  ? `<path d="M${-w} ${y+4} q${w} ${-w} ${2*w} 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`
+  : `<path d="M${-w} ${y} q${w} ${w} ${2*w} 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+const ear = (sp, d, fill) => `<path d="${d}" fill="${fill||sp.body}" stroke="${sp.line}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+const FACE = {
+  katze(sp, m) { return mir(ear(sp,'M-41 -20 L-37 -51 L-12 -39') + `<path d="M-35 -27 L-33.5 -43 L-21 -37 Z" fill="#f7b6c2"/>`)
+    + mir(`<path d="M-27 12 L-43 9 M-27 17 L-43 20" stroke="${sp.line}" stroke-width="2.2" stroke-linecap="round"/>`)
+    + blush() + eyes(m) + `<ellipse cx="0" cy="11" rx="4" ry="3" fill="#f58aa0"/>` + mouth(m,16,4); },
+  fuchs(sp, m) { return mir(ear(sp,'M-42 -18 L-38 -55 L-11 -39') + `<path d="M-40 -40 L-38 -55 L-27 -48.5 Z" fill="#5a3320" stroke="#5a3320" stroke-width="3" stroke-linejoin="round"/>`)
+    + mir(`<ellipse cx="-21" cy="21" rx="19" ry="13" fill="${sp.light}"/>`)
+    + eyes(m,0) + `<ellipse cx="0" cy="12" rx="5.5" ry="4" fill="${INK}"/>` + mouth(m,19,4); },
+  hase(sp, m) { return mir(`<ellipse cx="-17" cy="-40" rx="10" ry="20" transform="rotate(-9 -17 -40)" fill="${sp.body}" stroke="${sp.line}" stroke-width="5"/><ellipse cx="-17" cy="-41" rx="4.5" ry="13" transform="rotate(-9 -17 -41)" fill="#f9bccb"/>`)
+    + `<rect x="-34" y="-39" width="68" height="24" rx="10" fill="${sp.body}"/>`
+    + blush() + eyes(m) + `<ellipse cx="0" cy="11" rx="4" ry="3" fill="#f58aa0"/>` + mouth(m,16,4); },
+  frosch(sp, m) { return mir(`<path d="M-37 -22 A17 17 0 1 1 -4 -22" fill="${sp.body}" stroke="${sp.line}" stroke-width="5" stroke-linecap="round"/><circle cx="-20" cy="-27" r="11" fill="#fff"/>`)
+    + eyes(m,-27,20) + blush(8,30) + mouth(m,10,15); },
+  igel(sp, m) { return mir(`<circle cx="-27" cy="-21" r="8" fill="${sp.light}" stroke="${sp.line}" stroke-width="4"/>`)
+    + `<ellipse cx="0" cy="7" rx="31" ry="29" fill="${sp.light}"/>` + blush(17,20) + eyes(m,2,13)
+    + `<ellipse cx="0" cy="13" rx="5.5" ry="4.5" fill="${INK}"/>` + mouth(m,20,4); },
+  panda(sp, m) { return mir(`<circle cx="-30" cy="-35" r="13" fill="${sp.dark}" stroke="${sp.line}" stroke-width="4"/>`)
+    + `<rect x="-36" y="-36" width="72" height="20" rx="10" fill="${sp.body}"/>`
+    + mir(`<ellipse cx="-18" cy="2" rx="12" ry="14" transform="rotate(14 -18 2)" fill="${sp.dark}"/>`)
+    + (m==='happy' ? eyes(m,1,18,'#fff') : mir(`<circle cx="-18" cy="2" r="6" fill="#fff"/><circle cx="-17" cy="2" r="3.3" fill="${INK}"/>`)
+        + (m==='grumpy' ? mir(`<path d="M-31 -19 L-13 -14" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`) : ''))
+    + blush(18,31) + `<ellipse cx="0" cy="14" rx="5" ry="3.5" fill="${INK}"/>` + mouth(m,20,4); },
+  dackel(sp, m) { return mir(`<ellipse cx="-40" cy="-3" rx="10" ry="24" transform="rotate(8 -40 -3)" fill="#8f5429" stroke="${sp.line}" stroke-width="4"/>`)
+    + `<ellipse cx="0" cy="17" rx="18" ry="14" fill="${sp.light}"/>` + eyes(m,-6,16)
+    + `<ellipse cx="0" cy="10" rx="7.5" ry="5.5" fill="${INK}"/>` + mouth(m,20,4); },
+  schwein(sp, m) { return mir(ear(sp,'M-39 -22 L-35 -47 L-14 -39', sp.snout)) + blush(12,31) + eyes(m,-6,17)
+    + `<ellipse cx="0" cy="13" rx="15" ry="11" fill="${sp.snout}" stroke="${sp.line}" stroke-width="3"/>`
+    + mir(`<ellipse cx="-5" cy="13" rx="2.6" ry="3.8" fill="${sp.line}"/>`) + mouth(m,28,4); },
+  pinguin(sp, m) { return mir(`<circle cx="-15" cy="0" r="18" fill="#fff"/>`) + `<ellipse cx="0" cy="16" rx="27" ry="19" fill="#fff"/>`
+    + blush(19,20) + eyes(m,0,15) + `<path d="M-7 9 L7 9 L0 18 Z" fill="#ffa63d" stroke="#c9741a" stroke-width="2.5" stroke-linejoin="round"/>`
+    + (m==='grumpy' ? '' : ''); },
+  kueken(sp, m) { return `<path d="M0 -43 q-6 -11 -13 -8 M0 -43 q0 -13 4 -15 M0 -43 q8 -9 14 -5" fill="none" stroke="${sp.line}" stroke-width="4.5" stroke-linecap="round"/>`
+    + blush(14,27) + eyes(m,0,16) + `<path d="M-8 10 L0 6 L8 10 L0 17 Z" fill="#ffa63d" stroke="#c9741a" stroke-width="2.5" stroke-linejoin="round"/>`; },
+};
+// Muster auf Körperfeldern (lokal um die Feldmitte)
+const DECO = {
+  katze: sp => [-22,0,22].map(y=>`<path d="M-17 ${y-3} q17 9 34 0" fill="none" stroke="#8f89aa" stroke-width="5.5" stroke-linecap="round"/>`).join(''),
+  frosch: sp => `<circle cx="-17" cy="-14" r="7.5" fill="${sp.light}"/><circle cx="15" cy="9" r="10" fill="${sp.light}"/><circle cx="-11" cy="21" r="5" fill="${sp.light}"/>`,
+  pinguin: sp => `<ellipse cx="0" cy="0" rx="30" ry="30" fill="#fff"/>`,
+  dackel: sp => `<ellipse cx="0" cy="0" rx="20" ry="20" fill="${sp.light}" opacity=".45"/>`,
+};
+const SPIKES = [[-27,-27],[0,-31],[27,-27],[-31,0],[31,0],[-27,27],[0,31],[27,27],[-13,-12],[13,-12],[0,6],[-14,14],[14,14]];
+const TAIL = {
+  fuchs: sp => `<circle r="16" fill="${sp.light}"/>`,
+  hase: sp => `<circle r="12" fill="#fff" stroke="${sp.line}" stroke-width="3.5"/>`,
+  schwein: sp => `<path d="M-9 5 q-1 -15 10 -11 q9 4 2 11 q-6 4 -8 -3" fill="none" stroke="${sp.snout}" stroke-width="4.5" stroke-linecap="round"/>`,
+};
+
+function pieceSVG(spKey, cells, mood) {
+  const sp = SPECIES[spKey], M = 6, R = 28, S = 100 - 2*M;
+  const has = (x,y) => cells.some(c => c[0]===x && c[1]===y);
+  // Abstand vom Kopf (cells[0]) -> Schwanzfeld
+  const dist = cells.map(()=>-1); dist[0] = 0; const q = [0];
+  while (q.length) { const i = q.shift(); cells.forEach((c,j)=>{ if (dist[j]<0 && Math.abs(c[0]-cells[i][0])+Math.abs(c[1]-cells[i][1])===1) { dist[j]=dist[i]+1; q.push(j); } }); }
+  let tail = 0; dist.forEach((d,i)=>{ if (d >= dist[tail]) tail = i; });
+  const shapes = (x,y) => {
+    const X = x*100, Y = y*100; let s = `<rect x="${X+M}" y="${Y+M}" width="${S}" height="${S}" rx="${R}"/>`;
+    const r = has(x+1,y), l = has(x-1,y), d = has(x,y+1), u = has(x,y-1);
+    if (r) s += `<rect x="${X+50}" y="${Y+M}" width="50" height="${S}"/>`;
+    if (l) s += `<rect x="${X}" y="${Y+M}" width="50" height="${S}"/>`;
+    if (d) s += `<rect x="${X+M}" y="${Y+50}" width="${S}" height="50"/>`;
+    if (u) s += `<rect x="${X+M}" y="${Y}" width="${S}" height="50"/>`;
+    if (r&&d&&has(x+1,y+1)) s += `<rect x="${X+50}" y="${Y+50}" width="50" height="50"/>`;
+    if (l&&d&&has(x-1,y+1)) s += `<rect x="${X}" y="${Y+50}" width="50" height="50"/>`;
+    if (r&&u&&has(x+1,y-1)) s += `<rect x="${X+50}" y="${Y}" width="50" height="50"/>`;
+    if (l&&u&&has(x-1,y-1)) s += `<rect x="${X}" y="${Y}" width="50" height="50"/>`;
+    return s;
+  };
+  const cellFill = i => (spKey==='panda' && dist[i]%2===1) ? sp.dark : sp.body;
+  let out = `<g fill="${sp.line}" stroke="${sp.line}" stroke-width="9" stroke-linejoin="round">${cells.map(c=>shapes(c[0],c[1])).join('')}</g>`;
+  out += cells.map((c,i)=>`<g class="hit" fill="${cellFill(i)}">${shapes(c[0],c[1])}</g>`).join('');
+  let deco = '';
+  cells.forEach((c,i) => {
+    const t = `translate(${c[0]*100+50} ${c[1]*100+50})`;
+    if (spKey==='igel') deco += `<g transform="${t}">${SPIKES.map(([x,y],k)=>`<path d="M${x-4} ${y+4} l4 -9 l4 9" fill="none" stroke="${k%2?'#b89069':'#6a4830'}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>`;
+    else if (i>0 && DECO[spKey] && !(spKey==='panda')) deco += `<g transform="${t}">${DECO[spKey](sp)}</g>`;
+  });
+  if (cells.length > 1) {
+    const c = cells[tail], nb = cells.find(o => Math.abs(o[0]-c[0])+Math.abs(o[1]-c[1])===1);
+    const dx = c[0]-nb[0], dy = c[1]-nb[1], cx = c[0]*100+50, cy = c[1]*100+50;
+    if (TAIL[spKey]) deco += `<g transform="translate(${cx-dx*4} ${cy-dy*4})">${TAIL[spKey](sp)}</g>`;
+    if (spKey!=='igel') for (const k of [-1,1]) {
+      const px = cx + dx*31 + (-dy)*17*k, py = cy + dy*31 + dx*17*k;
+      deco += `<ellipse cx="${px}" cy="${py}" rx="${dx?8:10}" ry="${dx?10:8}" fill="${sp.paw||sp.light}" stroke="${sp.line}" stroke-width="3.5"/>`;
+    }
+  }
+  const h = cells[0];
+  return out + `<g pointer-events="none">${deco}<g transform="translate(${h[0]*100+50} ${h[1]*100+50})">${FACE[spKey](sp, mood)}</g></g>`;
+}
+
+// ---------- Felder ----------
+function tileIcon(t) {
+  if (t==='s') return `<g>${[0,45,90,135].map(a=>`<path d="M-27 0 L27 0" transform="rotate(${a})" stroke="#ffb72e" stroke-width="7" stroke-linecap="round"/>`).join('')}<circle r="16" fill="#ffd34a" stroke="#ffb72e" stroke-width="4"/></g>`;
+  if (t==='w') return `<g><ellipse rx="34" ry="24" fill="#7cc8f2"/><ellipse cx="-4" cy="-3" rx="24" ry="14" fill="#a8e0fb"/><path d="M-18 -8 q7 -6 15 -4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+  return `<g><rect x="-30" y="-22" width="60" height="44" rx="14" fill="#f58fb5" stroke="#d9608e" stroke-width="4"/><rect x="-21" y="-14" width="42" height="28" rx="9" fill="none" stroke="#ffd0e2" stroke-width="3" stroke-dasharray="5 5"/><circle r="3.5" fill="#d9608e"/></g>`;
+}
+const TILE_BG = { s:'#fff0a3', w:'#d4efff', k:'#ffe0ec' };
+
+// ---------- Spielzustand ----------
+const $ = id => document.getElementById(id);
+let L, lvl = 0, pieces = [], cols, rows, cell = 60, tcell = 30, won = false, drag = null, moves = 0;
+let solved = new Set(), sound = true, actx = null, winT = 0;
+try { solved = new Set(JSON.parse(localStorage.getItem('kw_solved')||'[]')); lvl = Math.min(LEVELS.length-1, +(localStorage.getItem('kw_lvl')||0)); } catch(e) {}
+const save = () => { try { localStorage.setItem('kw_solved', JSON.stringify([...solved])); localStorage.setItem('kw_lvl', lvl); } catch(e) {} };
+
+function beep(notes, type='sine', vol=.12) {
+  if (!sound) return;
+  try {
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    let t = actx.currentTime;
+    for (const [f,d] of notes) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f*1.25, t+d);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t+d);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d); t += d*.8;
+    }
+  } catch(e) {}
+}
+
+function parseLevel(def) {
+  const g = def.grid, by = {};
+  rows = g.length; cols = g[0].length;
+  g.forEach((row,y) => [...row].forEach((ch,x) => {
+    if (ch==='#') return;
+    const k = ch.toLowerCase(); (by[k] = by[k] || {cells:[], head:null});
+    if (ch !== k) by[k].head = [x,y]; by[k].cells.push([x,y]);
+  }));
+  return Object.entries(by).map(([k,v]) => {
+    const cs = [v.head, ...v.cells.filter(c => c!==v.head && !(c[0]===v.head[0]&&c[1]===v.head[1]))];
+    return { key:k, sp:(def.map&&def.map[k]) || LETTERS[k], sol:cs };
+  });
+}
+function norm(cells) { const mx = Math.min(...cells.map(c=>c[0])), my = Math.min(...cells.map(c=>c[1])); return { cells:cells.map(c=>[c[0]-mx,c[1]-my]), ox:mx, oy:my }; }
+const dims = p => { p.w = Math.max(...p.cells.map(c=>c[0]))+1; p.h = Math.max(...p.cells.map(c=>c[1]))+1; };
+function rot(p) { const h = p.h; p.cells = p.cells.map(([x,y]) => [h-1-y, x]); dims(p); }
+const isHole = (x,y) => L.grid[y][x] === '#';
+const tileAt = (x,y) => L.tiles[y][x];
+function occ(except) { const m = {}; for (const p of pieces) if (p.pos && p!==except) for (const c of p.cells) m[(c[0]+p.pos[0])+','+(c[1]+p.pos[1])] = p; return m; }
+function fits(p, ox, oy) {
+  const m = occ(p);
+  return p.cells.every(([x,y]) => { x+=ox; y+=oy; return x>=0 && y>=0 && x<cols && y<rows && !isHole(x,y) && !m[x+','+y]; });
+}
+function wishOf(p) {
+  const w = SPECIES[p.sp].wish; if (!w) return null;
+  if ((w.t==='notNear'||w.t==='near') && !pieces.some(o=>o.sp===w.v)) return null;
+  if ((w.t==='headOn'||w.t==='avoid') && !L.tiles.some(r=>r.includes(w.v))) return null;
+  return w;
+}
+function wishOk(p, m) {
+  const w = wishOf(p); if (!w || !p.pos) return true;
+  const abs = p.cells.map(c=>[c[0]+p.pos[0], c[1]+p.pos[1]]);
+  if (w.t==='headOn') return tileAt(abs[0][0], abs[0][1]) === w.v;
+  if (w.t==='avoid') return abs.every(c => tileAt(c[0],c[1]) !== w.v);
+  const near = abs.some(([x,y]) => [[1,0],[-1,0],[0,1],[0,-1]].some(([a,b]) => { const o = m[(x+a)+','+(y+b)]; return o && o!==p && o.sp===w.v; }));
+  return w.t==='near' ? near : !near;
+}
+
+// ---------- Darstellung ----------
+function draw(p) { p.el.innerHTML = `<svg viewBox="0 0 ${p.w*100} ${p.h*100}">${pieceSVG(p.sp, p.cells, p.mood)}</svg>`; size(p); }
+function size(p, unit) {
+  unit = unit || (p.pos ? cell : p.el.classList.contains('dragging') ? cell : tcell);
+  const s = p.el.firstChild; s.style.width = p.w*unit+'px'; s.style.height = p.h*unit+'px';
+  p.slot.style.width = p.w*tcell+'px'; p.slot.style.height = p.h*tcell+'px';
+  if (p.pos) { p.el.style.left = p.pos[0]*cell+'px'; p.el.style.top = p.pos[1]*cell+'px'; }
+}
+function toTray(p) { p.pos = null; p.el.classList.remove('dragging'); p.el.style.left = p.el.style.top = ''; p.slot.appendChild(p.el); p.slot.style.display = ''; size(p); }
+function place(p, ox, oy) {
+  p.pos = [ox,oy]; p.el.classList.remove('dragging'); $('placed').appendChild(p.el); p.slot.style.display = 'none'; size(p);
+  p.el.classList.remove('pop'); void p.el.offsetWidth; p.el.classList.add('pop');
+}
+function layout() {
+  const W = Math.min(window.innerWidth, 560) - 46, vh = window.innerHeight, trayH = Math.max(120, vh * .27);
+  const H = vh - document.querySelector('header').offsetHeight - $('wishes').offsetHeight - $('hint').offsetHeight - trayH - 72;
+  cell = Math.max(24, Math.floor(Math.min(W/cols, H/rows, 92)));
+  // Ablage: Tiere so groß wie möglich, aber alle sichtbar
+  const area = ($('tray').clientWidth - 16) * (trayH - 24) * .6;
+  for (tcell = Math.round(cell*.6); tcell > 14; tcell--)
+    if (pieces.reduce((a,p) => a + (p.w*tcell+16)*(p.h*tcell+14), 0) <= area) break;
+  const b = $('board'); b.style.width = cols*cell+'px'; b.style.height = rows*cell+'px';
+  pieces.forEach(p => p.el.firstChild && size(p));
+}
+function drawBoard() {
+  let s = '', badges = '';
+  for (let y=0; y<rows; y++) for (let x=0; x<cols; x++) {
+    const X = x*100, Y = y*100, t = tileAt(x,y);
+    if (isHole(x,y)) {
+      s += `<rect x="${X}" y="${Y}" width="100" height="100" fill="#8fcf78"/><g transform="translate(${X+50} ${Y+54})"><circle cx="-18" cy="6" r="22" fill="#4f9d4a"/><circle cx="18" cy="8" r="20" fill="#4f9d4a"/><circle cx="0" cy="-10" r="26" fill="#5fae57"/><circle cx="-8" cy="-14" r="5" fill="#ffd1e1"/><circle cx="14" cy="2" r="5" fill="#fff3a8"/><circle cx="-20" cy="10" r="4" fill="#fff"/></g>`;
+      continue;
+    }
+    s += `<rect x="${X}" y="${Y}" width="100" height="100" fill="${TILE_BG[t] || ((x+y)%2 ? '#fff0d9' : '#fff8ec')}"/>`;
+    s += `<rect x="${X+3}" y="${Y+3}" width="94" height="94" rx="20" fill="none" stroke="#f3d9b5" stroke-width="2" stroke-dasharray="6 7"/>`;
+    if (TILE_BG[t]) {
+      s += `<g transform="translate(${X+50} ${Y+50})">${tileIcon(t)}</g>`;
+      badges += `<div class="badge" data-k="${x},${y}" style="left:${(x+.75)/cols*100}%;top:${(y+.04)/rows*100}%;width:${22/cols}%;height:${22/rows}%"><svg viewBox="-50 -50 100 100">${tileIcon(t)}</svg></div>`;
+    }
+  }
+  $('board').innerHTML = `<svg class="bg" viewBox="0 0 ${cols*100} ${rows*100}">${s}</svg><div id="ghost"></div><div id="placed"></div><div id="badges">${badges}</div>`;
+}
+function refresh() {
+  const m = occ(); let allOk = true;
+  for (const p of pieces) {
+    const ok = wishOk(p, m), mood = !p.pos ? 'awake' : ok ? 'happy' : 'grumpy';
+    if (!p.pos || !ok) allOk = false;
+    if (mood !== p.mood) { p.mood = mood; if (p !== (drag&&drag.p)) draw(p); }
+  }
+  document.querySelectorAll('.badge').forEach(b => b.classList.toggle('on', !!m[b.dataset.k]));
+  // Wunschliste
+  const seen = new Set(); let html = '';
+  for (const p of pieces) {
+    const w = wishOf(p); if (!w || seen.has(p.sp)) continue; seen.add(p.sp);
+    const mine = pieces.filter(o=>o.sp===p.sp), placed = mine.filter(o=>o.pos), bad = placed.some(o=>!wishOk(o,m));
+    const st = bad ? 'bad' : placed.length===mine.length ? 'ok' : '';
+    html += `<div class="chip ${st}"><svg viewBox="-8 -12 116 116">${pieceSVG(p.sp, [[0,0]], bad?'grumpy':'awake')}</svg>${w.text}`
+      + (TILE_BG[w.v] ? `<svg class="ti" viewBox="-40 -40 80 80">${tileIcon(w.v)}</svg>` : '') + `<span class="st">${st==='ok'?'✓':st==='bad'?'✗':''}</span></div>`;
+  }
+  $('wishes').innerHTML = html;
+  if (allOk && !won) win();
+}
+function win() {
+  won = true; solved.add(lvl); save();
+  beep([[523,.12],[659,.12],[784,.12],[1047,.3]], 'triangle');
+  pieces.forEach((p,i) => setTimeout(() => {
+    const r = p.el.getBoundingClientRect(), z = document.createElement('div');
+    z.className = 'zz'; z.textContent = 'z'; z.style.left = r.left + p.cells[0][0]*cell + cell*.7 + 'px'; z.style.top = r.top + p.cells[0][1]*cell + 'px'; z.style.fontSize = cell*.35+'px';
+    document.body.appendChild(z); setTimeout(()=>z.remove(), 1700);
+  }, i*90));
+  const last = lvl === LEVELS.length-1;
+  $('winTxt').textContent = last ? `Geschafft – alle ${LEVELS.length} Wiesen sind voller glücklicher Tiere!` : `Level ${lvl+1} gelöst in ${moves} Zügen.`;
+  $('bNext').textContent = last ? 'Nochmal von vorn' : 'Nächstes Level';
+  winT = setTimeout(() => $('winOv').classList.add('show'), 1100);
+}
+
+function load(n) {
+  clearTimeout(winT); document.querySelectorAll('.zz').forEach(e => e.remove());
+  lvl = n; L = LEVELS[n]; won = false; moves = 0; drag = null; save();
+  $('winOv').classList.remove('show'); $('lvlOv').classList.remove('show');
+  $('lvlLabel').textContent = `Level ${n+1} / ${LEVELS.length}`;
+  $('hint').textContent = L.hint || 'Alle Tiere müssen auf die Decke – und zufrieden sein.';
+  document.querySelectorAll('body > .piece').forEach(e => e.remove());
+  pieces = parseLevel(L); drawBoard(); $('tray').innerHTML = '';
+  // Reihenfolge und Drehung mischen
+  const order = pieces.map((p,i)=>i).sort(()=>Math.random()-.5);
+  for (const i of order) {
+    const p = pieces[i], nrm = norm(p.sol);
+    p.cells = nrm.cells; p.solPos = [nrm.ox, nrm.oy]; p.solCells = JSON.stringify(nrm.cells); dims(p);
+    for (let k = Math.floor(Math.random()*4); k>0; k--) rot(p);
+    p.pos = null; p.mood = 'awake';
+    p.slot = document.createElement('div'); p.slot.className = 'slot';
+    p.el = document.createElement('div'); p.el.className = 'piece';
+    p.slot.appendChild(p.el); $('tray').appendChild(p.slot);
+    p.el.addEventListener('pointerdown', e => down(e, p));
+  }
+  layout(); pieces.forEach(draw); refresh(); layout();
+}
+
+// ---------- Eingabe ----------
+function down(e, p) {
+  if (won || drag) return; e.preventDefault();
+  const r = p.el.firstChild.getBoundingClientRect();
+  drag = { p, id:e.pointerId, sx:e.clientX, sy:e.clientY, fx:(e.clientX-r.left)/r.width*p.w, fy:(e.clientY-r.top)/r.height*p.h,
+           lift: e.pointerType==='touch' ? cell*.55 : 0, moved:false, from:p.pos && [...p.pos], target:null };
+  beep([[440,.05]], 'sine', .05);
+}
+function ghost(p, t) { $('ghost').innerHTML = t ? p.cells.map(([x,y]) => `<div class="gcell" style="left:${(x+t[0])*cell+3}px;top:${(y+t[1])*cell+3}px;width:${cell-6}px;height:${cell-6}px"></div>`).join('') : ''; }
+window.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const p = drag.p;
+  if (!drag.moved) {
+    if (Math.hypot(e.clientX-drag.sx, e.clientY-drag.sy) < 8) return;
+    drag.moved = true; p.pos = null; p.slot.style.display = ''; p.slot.style.visibility = 'hidden';
+    document.body.appendChild(p.el); p.el.classList.add('dragging'); p.el.classList.remove('pop'); size(p, cell);
+    if (p.mood !== 'awake') { p.mood = 'awake'; draw(p); size(p, cell); }
+    refresh();
+  }
+  const left = e.clientX - drag.fx*cell, top = e.clientY - drag.fy*cell - drag.lift;
+  p.el.style.left = left+'px'; p.el.style.top = top+'px';
+  const b = $('board').getBoundingClientRect(), gx = Math.round((left-b.left)/cell), gy = Math.round((top-b.top)/cell);
+  drag.target = fits(p, gx, gy) ? [gx,gy] : null; ghost(p, drag.target);
+});
+function up(e, cancel) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag, p = d.p; drag = null; ghost(p, null); p.slot.style.visibility = '';
+  if (!d.moved) { if (!cancel) tap(p, d); return; }
+  if (d.target && !cancel) { place(p, ...d.target); moves++; beep([[330,.07],[494,.1]], 'triangle'); }
+  else { toTray(p); beep([[220,.08]], 'sine', .06); }
+  refresh();
+}
+window.addEventListener('pointerup', e => up(e, false));
+window.addEventListener('pointercancel', e => up(e, true));
+function tap(p, d) {
+  const old = p.cells.map(c=>[...c]), ow = p.w, oh = p.h;
+  if (!p.pos) { rot(p); draw(p); beep([[600,.05]], 'sine', .07); return; }
+  // auf der Decke: um das angetippte Feld drehen, wenn es passt
+  const cx = Math.min(p.w-1, Math.floor(d.fx)), cy = Math.min(p.h-1, Math.floor(d.fy)), [ox,oy] = p.pos;
+  rot(p);
+  const nx = oh-1-cy, ny = cx, tries = [[ox+cx-nx, oy+cy-ny],[ox,oy],[ox+ow-p.w,oy],[ox,oy+oh-p.h],[ox+ow-p.w,oy+oh-p.h]];
+  const t = tries.find(([a,b]) => fits(p,a,b));
+  if (t) { p.pos = t; p.mood = null; moves++; beep([[600,.05]], 'sine', .07); refresh(); place(p, ...t); }
+  else { p.cells = old; dims(p); p.el.classList.remove('nope','pop'); void p.el.offsetWidth; p.el.classList.add('nope'); beep([[180,.1]], 'sine', .07); }
+}
+
+$('bReset').onclick = () => load(lvl);
+$('bNext').onclick = () => load((lvl+1) % LEVELS.length);
+$('bClose').onclick = () => $('lvlOv').classList.remove('show');
+$('bSound').onclick = () => { sound = !sound; $('bSound').style.opacity = sound ? 1 : .45; if (sound) beep([[660,.08]]); };
+$('bLevels').onclick = () => {
+  $('lvls').innerHTML = LEVELS.map((_,i) => `<button class="${solved.has(i)?'done':''} ${i===lvl?'cur':''}" data-i="${i}">${i+1}</button>`).join('');
+  $('lvlOv').classList.add('show');
+};
+$('lvls').onclick = e => { const i = e.target.dataset.i; if (i !== undefined) load(+i); };
+window.addEventListener('resize', layout);
+document.addEventListener('contextmenu', e => e.preventDefault());
+// Testhilfe: löst das aktuelle Level
+window.__solve = () => { for (const p of pieces) { let k = 0; while (JSON.stringify(p.cells) !== p.solCells && k++ < 4) rot(p); draw(p); place(p, ...p.solPos); } refresh(); };
+window.__state = () => ({ lvl, won, placed: pieces.filter(p=>p.pos).length, n: pieces.length, moods: pieces.map(p=>p.sp+':'+p.mood) });
+load(lvl);
+</script>
+</body>
+</html>
