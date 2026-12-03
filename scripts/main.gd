@@ -222,7 +222,7 @@ func _button(text: String, color := CREAM, font_color := INK, size := 30) -> But
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_size_override("font_size", size)
 	for st in ["normal", "hover", "pressed", "disabled"]:
-		b.add_theme_stylebox_override(st, _style(color.darkened(0.08) if st == "pressed" else color, 22, 22))
+		b.add_theme_stylebox_override(st, _style(color.darkened(0.08) if st == "pressed" else color, 22, 16))
 	for fc in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(fc, font_color)
 	return b
@@ -286,19 +286,19 @@ func _build_ui() -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", -6)
 	bar.add_child(titles)
-	titles.add_child(_label("Snuggle Meadow", 42, Color("3d7a3a")))
+	titles.add_child(_label("Snuggle Meadow", 36, Color("3d7a3a")))
 	lvl_label = _label("", 24, Color("5d8f55"))
 	titles.add_child(lvl_label)
-	sound_btn = _button("Sound", CREAM, INK, 24)
+	sound_btn = _button("Sound", CREAM, INK, 22)
 	sound_btn.pressed.connect(func():
 		sound_on = not sound_on
 		sound_btn.modulate.a = 1.0 if sound_on else 0.5
 		_play("tap"))
 	bar.add_child(sound_btn)
-	var reset := _button("Reset", CREAM, INK, 24)
+	var reset := _button("Reset", CREAM, INK, 22)
 	reset.pressed.connect(func(): load_level(lvl))
 	bar.add_child(reset)
-	var levels := _button("Levels", CREAM, INK, 24)
+	var levels := _button("Levels", CREAM, INK, 22)
 	levels.pressed.connect(_show_levels)
 	bar.add_child(levels)
 
