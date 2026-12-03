@@ -2,16 +2,16 @@ extends RefCounted
 ## Tierarten, ihre Wünsche und die Zuordnung Form -> Bilddatei.
 
 const SPECIES := {
-	"katze": {"name": "Katze", "color": Color("b9b4cc"), "wish": {"t": "head_on", "v": "s", "text": "Kopf in die Sonne"}},
-	"frosch": {"name": "Frosch", "color": Color("86cf6e"), "wish": {"t": "head_on", "v": "w", "text": "Kopf in die Pfütze"}},
-	"fuchs": {"name": "Fuchs", "color": Color("f28c3a"), "wish": {"t": "head_on", "v": "k", "text": "Kopf aufs Kissen"}},
-	"pinguin": {"name": "Pinguin", "color": Color("46557e"), "wish": {"t": "avoid", "v": "s", "text": "Keine Sonne!"}},
-	"hase": {"name": "Hase", "color": Color("f7efe4"), "wish": {"t": "not_near", "v": "igel", "text": "Nicht neben den Igel"}},
-	"kueken": {"name": "Küken", "color": Color("ffdc5e"), "wish": {"t": "near", "v": "hase", "text": "Neben den Hasen"}},
-	"igel": {"name": "Igel", "color": Color("8d6748")},
-	"dackel": {"name": "Dackel", "color": Color("bf7a45")},
+	"katze": {"name": "Cat", "color": Color("b9b4cc"), "wish": {"t": "head_on", "v": "s", "text": "Head in the sun"}},
+	"frosch": {"name": "Frog", "color": Color("86cf6e"), "wish": {"t": "head_on", "v": "w", "text": "Head in the puddle"}},
+	"fuchs": {"name": "Fox", "color": Color("f28c3a"), "wish": {"t": "head_on", "v": "k", "text": "Head on the pillow"}},
+	"pinguin": {"name": "Penguin", "color": Color("46557e"), "wish": {"t": "avoid", "v": "s", "text": "No sun, please!"}},
+	"hase": {"name": "Bunny", "color": Color("f7efe4"), "wish": {"t": "not_near", "v": "igel", "text": "Not next to the hedgehog"}},
+	"kueken": {"name": "Chick", "color": Color("ffdc5e"), "wish": {"t": "near", "v": "hase", "text": "Next to the bunny"}},
+	"igel": {"name": "Hedgehog", "color": Color("8d6748")},
+	"dackel": {"name": "Dachshund", "color": Color("bf7a45")},
 	"panda": {"name": "Panda", "color": Color("fbfaf6")},
-	"schwein": {"name": "Schwein", "color": Color("f9b9c8")},
+	"schwein": {"name": "Piglet", "color": Color("f9b9c8")},
 }
 
 

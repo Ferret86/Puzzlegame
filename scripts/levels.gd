@@ -8,15 +8,15 @@ const LETTERS := {
 }
 
 const LEVELS := [
-	{"hint": "Zieh die Tiere auf die Decke. Antippen dreht sie.",
+	{"hint": "Drag the animals onto the blanket. Tap to rotate.",
 		"grid": ["Ddd", "Pps", "ppS"], "tiles": ["...", "...", "..."]},
-	{"hint": "Die Katze ist wählerisch: Ihr Kopf muss in die Sonne.",
+	{"hint": "The cat is picky: her head must lie in the sun.",
 		"grid": ["Kkk", "dPp", "dpp", "DSs"], "tiles": ["s..", "...", "..s", "..."]},
-	{"hint": "Der Frosch will mit dem Kopf in die Pfütze.",
+	{"hint": "The frog wants his head in the puddle.",
 		"grid": ["Fffk", "Hhfk", "hpPK", "hppI"], "tiles": ["w...", ".s..", "...s", "...."]},
-	{"hint": "Fuchs: Kopf aufs Kissen. Pinguin: bloß keine Sonne!",
+	{"hint": "Fox: head on the pillow. Penguin: no sun, please!",
 		"grid": ["Xxxd", "gGxd", "ggsD", "gsSs"], "tiles": ["k..s", "...s", "..s.", "...."]},
-	{"hint": "Der Hase mag keine Stacheln – das Küken will zum Hasen.",
+	{"hint": "The bunny dislikes spikes – the chick wants to be near the bunny.",
 		"grid": ["HhDI", "hhdi", "Updi", "pPss", "ppSs"], "tiles": ["....", "....", "....", "....", "...."]},
 	{"grid": ["KkkfF", "xxkfg", "Xxhfg", "dUHGg", "dDdsS"],
 		"tiles": ["s.s.w", ".....", "k....", ".....", "...s."]},

@@ -286,19 +286,19 @@ func _build_ui() -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", -6)
 	bar.add_child(titles)
-	titles.add_child(_label("Kuschelwiese", 46, Color("3d7a3a")))
+	titles.add_child(_label("Snuggle Meadow", 42, Color("3d7a3a")))
 	lvl_label = _label("", 24, Color("5d8f55"))
 	titles.add_child(lvl_label)
-	sound_btn = _button("Ton", CREAM, INK, 24)
+	sound_btn = _button("Sound", CREAM, INK, 24)
 	sound_btn.pressed.connect(func():
 		sound_on = not sound_on
 		sound_btn.modulate.a = 1.0 if sound_on else 0.5
 		_play("tap"))
 	bar.add_child(sound_btn)
-	var reset := _button("Neu", CREAM, INK, 24)
+	var reset := _button("Reset", CREAM, INK, 24)
 	reset.pressed.connect(func(): load_level(lvl))
 	bar.add_child(reset)
-	var levels := _button("Level", CREAM, INK, 24)
+	var levels := _button("Levels", CREAM, INK, 24)
 	levels.pressed.connect(_show_levels)
 	bar.add_child(levels)
 
@@ -313,7 +313,7 @@ func _build_ui() -> void:
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	top_box.add_child(hint)
 
-	var w := _overlay("Alle kuscheln!")
+	var w := _overlay("Everyone's cozy!")
 	win_panel = w[0]
 	root.add_child(win_panel)
 	win_text = _label("", 28)
@@ -321,11 +321,11 @@ func _build_ui() -> void:
 	win_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	win_text.custom_minimum_size.x = 440
 	w[1].add_child(win_text)
-	next_btn = _button("Nächstes Level", Color("ff8f7a"), Color.WHITE, 34)
+	next_btn = _button("Next level", Color("ff8f7a"), Color.WHITE, 34)
 	next_btn.pressed.connect(func(): load_level((lvl + 1) % Levels.LEVELS.size()))
 	w[1].add_child(next_btn)
 
-	var l := _overlay("Level")
+	var l := _overlay("Levels")
 	lvl_panel = l[0]
 	root.add_child(lvl_panel)
 	lvl_grid = GridContainer.new()
@@ -333,7 +333,7 @@ func _build_ui() -> void:
 	lvl_grid.add_theme_constant_override("h_separation", 12)
 	lvl_grid.add_theme_constant_override("v_separation", 12)
 	l[1].add_child(lvl_grid)
-	var close := _button("Schließen", CREAM.darkened(0.06), INK, 28)
+	var close := _button("Close", CREAM.darkened(0.06), INK, 28)
 	close.pressed.connect(func(): lvl_panel.visible = false)
 	l[1].add_child(close)
 
@@ -425,7 +425,7 @@ func load_level(n: int) -> void:
 	win_panel.visible = false
 	lvl_panel.visible = false
 	lvl_label.text = "Level %d / %d" % [n + 1, Levels.LEVELS.size()]
-	hint.text = L.get("hint", "Alle Tiere müssen auf die Decke – und zufrieden sein.")
+	hint.text = L.get("hint", "Fit every animal on the blanket – and keep them all happy.")
 	for c in fx.get_children():
 		c.queue_free()
 	for p in pieces:
@@ -649,9 +649,9 @@ func _win() -> void:
 		tw.tween_property(z, "modulate:a", 0.0, 1.8)
 		p.pop()
 	var last := lvl == Levels.LEVELS.size() - 1
-	win_text.text = ("Geschafft – alle %d Wiesen sind voller glücklicher Tiere!" % Levels.LEVELS.size()) if last \
-		else "Level %d gelöst in %d Zügen." % [lvl + 1, moves]
-	next_btn.text = "Nochmal von vorn" if last else "Nächstes Level"
+	win_text.text = ("You did it – all %d meadows are full of happy animals!" % Levels.LEVELS.size()) if last \
+		else "Level %d solved in %d moves." % [lvl + 1, moves]
+	next_btn.text = "Play again" if last else "Next level"
 	await get_tree().create_timer(1.4).timeout
 	if won and lvl == my_lvl:
 		win_panel.visible = true
