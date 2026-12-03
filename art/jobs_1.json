@@ -1,0 +1,80 @@
+[
+ {
+  "name": "dackel_00-01-02",
+  "template": "art/templates/dackel_00-01-02.png",
+  "out": "art/raw/dackel_00-01-02.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping brown dachshund puppy, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Warm brown short fur, long floppy darker ears hanging down beside the face, lighter muzzle, black nose, short legs tucked under, thin short tail. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "dackel_10-00-20-01",
+  "template": "art/templates/dackel_10-00-20-01.png",
+  "out": "art/raw/dackel_10-00-20-01.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping brown dachshund puppy, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Warm brown short fur, long floppy darker ears hanging down beside the face, lighter muzzle, black nose, short legs tucked under, thin short tail. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "frosch_00-10-01-11",
+  "template": "art/templates/frosch_00-10-01-11.png",
+  "out": "art/raw/frosch_00-10-01-11.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping light green frog, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Light green skin with a few lighter spots, two round eye bumps with closed eyes, wide gentle smile, little webbed feet tucked in. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "fuchs_00-10-01",
+  "template": "art/templates/fuchs_00-10-01.png",
+  "out": "art/raw/fuchs_00-10-01.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping orange fox, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Orange fur, cream-white cheeks and belly, small ears with dark tips, fluffy white-tipped tail tucked tightly against its body. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "hase_00-01",
+  "template": "art/templates/hase_00-01.png",
+  "out": "art/raw/hase_00-01.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping cream-white bunny, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Cream-white fur, long ears laid back flat along its own back, pink inner ears, round fluffy tail. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "igel_00",
+  "template": "art/templates/igel_00.png",
+  "out": "art/raw/igel_00.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping hedgehog, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Beige face and belly, back covered in soft rounded brown spines, tiny round ears, small black nose. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "igel_00-01-11",
+  "template": "art/templates/igel_00-01-11.png",
+  "out": "art/raw/igel_00-01-11.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping hedgehog, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Beige face and belly, back covered in soft rounded brown spines, tiny round ears, small black nose. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "katze_00-01-02-12",
+  "template": "art/templates/katze_00-01-02-12.png",
+  "out": "art/raw/katze_00-01-02-12.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping grey tabby cat, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Soft grey fur with darker tabby stripes, pink inner ears, small ears, tail curled tightly along its own body. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "katze_00-10-01-11",
+  "template": "art/templates/katze_00-10-01-11.png",
+  "out": "art/raw/katze_00-10-01-11.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping grey tabby cat, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Soft grey fur with darker tabby stripes, pink inner ears, small ears, tail curled tightly along its own body. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "panda_00-10-01-11-02",
+  "template": "art/templates/panda_00-10-01-11-02.png",
+  "out": "art/raw/panda_00-10-01-11-02.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping panda, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. White fluffy body with small black ears, black eye patches, black arms and legs tucked against its white belly; the body is mostly white. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "pinguin_00-01-11-21",
+  "template": "art/templates/pinguin_00-01-11-21.png",
+  "out": "art/raw/pinguin_00-01-11-21.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping navy-blue baby penguin, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Navy-blue back and flippers, white face and belly, small orange beak and orange feet, flippers hugging its sides. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "schwein_00-01",
+  "template": "art/templates/schwein_00-01.png",
+  "out": "art/raw/schwein_00-01.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping pink piglet, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Soft pink skin, round snout with two nostrils, small folded ears, curly tail lying on its body. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ },
+ {
+  "name": "schwein_10-00-20-11",
+  "template": "art/templates/schwein_10-00-20-11.png",
+  "out": "art/raw/schwein_10-00-20-11.png",
+  "prompt": "Repaint this flat placeholder as one adorable chubby sleeping pink piglet, seen from above, in the same soft hand-painted style as the style image. The animal's own body is stretched, bent or curled so that it fills the entire placeholder silhouette edge to edge: same outline, same size, same position, head where the placeholder face is, face upright. Everything (ears, paws, tail) stays INSIDE the placeholder silhouette, nothing sticks out beyond it. The silhouette is the animal itself: no cushion, no blanket, no mat, no dark backing shape behind it, no drop shadow, no glow, no halo. Soft pink skin, round snout with two nostrils, small folded ears, curly tail lying on its body. Closed happy eyes, rosy cheeks, thick soft dark-brown outline around the whole body. Plain pure white background, nothing else in the image."
+ }
+]

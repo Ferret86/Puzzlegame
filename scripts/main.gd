@@ -1,13 +1,13 @@
-extends Node3D
+extends Node2D
 ## Kuschelwiese – Tiere so auf die Decke legen, dass alle zufrieden sind.
 
 const Levels = preload("res://scripts/levels.gd")
-const Animals = preload("res://scripts/animals.gd")
+const Species = preload("res://scripts/species.gd")
 const Piece = preload("res://scripts/piece.gd")
+const Canvas = preload("res://scripts/canvas.gd")
 
-const TILT := 22.0          # Kameraneigung gegen die Senkrechte
-const LIFT := 0.5           # Höhe beim Ziehen
 const TILE_BG := {"s": Color("ffe98f"), "w": Color("cfeaff"), "k": Color("ffd9e8")}
+const TILE_FILES := {"s": "sonne", "w": "pfuetze", "k": "kissen", "#": "busch"}
 const INK := Color("4a3b35")
 const CREAM := Color("fff8ec")
 
@@ -20,16 +20,22 @@ var won := false
 var moves := 0
 var solved := {}
 var sound_on := true
+var cell := 100.0
 var tray_scale := 0.55
+var origin := Vector2.ZERO
+var tray_rect := Rect2()
 var drag = null
 var touch := false
-var badges := {}
-var ghosts: Array[MeshInstance3D] = []
+var ghost_cells: Array[Vector2i] = []
+var tile_tex := {}
+var _boxes := {}
 
-var cam: Camera3D
-var board_root: Node3D
-var pieces_root: Node3D
-var tray_mat: MeshInstance3D
+var bg: Node2D
+var board: Node2D
+var ghost: Node2D
+var pieces_root: Node2D
+var badges: Node2D
+var fx: Node2D
 var top_box: VBoxContainer
 var lvl_label: Label
 var chips: HFlowContainer
@@ -44,6 +50,7 @@ var sfx := {}
 
 
 func _ready() -> void:
+	RenderingServer.set_default_clear_color(Color("b9e49c"))
 	_build_world()
 	_build_ui()
 	_build_sounds()
@@ -72,90 +79,127 @@ func _ready() -> void:
 
 # ---------- Aufbau ----------
 
+func _layer(painter = null) -> Node2D:
+	var n := Node2D.new()
+	if painter != null:
+		n.set_script(Canvas)
+		n.painter = painter
+	add_child(n)
+	return n
+
+
 func _build_world() -> void:
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("b4e096")
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("fff6ea")
-	env.ambient_light_energy = 0.32
-	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-	var we := WorldEnvironment.new()
-	we.environment = env
-	add_child(we)
+	bg = _layer(_paint_bg)
+	board = _layer(_paint_board)
+	ghost = _layer(_paint_ghost)
+	pieces_root = _layer()
+	badges = _layer(_paint_badges)
+	fx = _layer()
+	for t in TILE_FILES:
+		var path := "res://assets/tiles/%s.png" % TILE_FILES[t]
+		if ResourceLoader.exists(path):
+			tile_tex[t] = load(path)
 
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-58, -28, 0)
-	sun.light_energy = 0.42
-	sun.light_color = Color("fff4e0")
-	sun.shadow_enabled = true
-	sun.shadow_opacity = 0.45
-	sun.shadow_blur = 2.0
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	sun.directional_shadow_max_distance = 60.0
-	add_child(sun)
 
-	cam = Camera3D.new()
-	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
-	cam.rotation_degrees = Vector3(-90 + TILT, 0, 0)
-	cam.near = 0.5
-	cam.far = 80.0
-	add_child(cam)
+func _rrect(c: Node2D, r: Rect2, color: Color, radius: float) -> void:
+	var key := "%s/%d" % [color.to_html(), int(radius)]
+	if not _boxes.has(key):
+		var s := StyleBoxFlat.new()
+		s.bg_color = color
+		s.set_corner_radius_all(int(radius))
+		s.corner_detail = 10
+		s.anti_aliasing = true
+		_boxes[key] = s
+	c.draw_style_box(_boxes[key], r)
 
-	# Wiese mit Blümchen
-	var ground := MeshInstance3D.new()
-	var pm := PlaneMesh.new()
-	pm.size = Vector2(80, 80)
-	ground.mesh = pm
-	ground.material_override = Animals.mat(Color("b4e096"))
-	ground.position.y = -0.08
-	add_child(ground)
+
+func _paint_bg(c: Node2D) -> void:
+	var vp := get_viewport().get_visible_rect().size
+	c.draw_rect(Rect2(Vector2.ZERO, vp), Color("b9e49c"))
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	var petal := [Color("ffffff"), Color("ffd1e1"), Color("fff3a8"), Color("9fd484")]
-	for i in 160:
-		var p := Vector3(rng.randf_range(-9, 9), -0.07, rng.randf_range(-12, 14))
-		var c: Color = petal[rng.randi() % petal.size()]
-		var s := rng.randf_range(0.1, 0.2) if c != petal[3] else rng.randf_range(0.5, 1.4)
-		var f := Animals.ball(self, p, Vector3(s, 0.04, s), c)
-		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-
-	tray_mat = MeshInstance3D.new()
-	tray_mat.mesh = BoxMesh.new()
-	tray_mat.material_override = Animals.mat(Color(1, 1, 1, 0.3))
-	tray_mat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(tray_mat)
-
-	board_root = Node3D.new()
-	add_child(board_root)
-	pieces_root = Node3D.new()
-	add_child(pieces_root)
-
-	var gm := StandardMaterial3D.new()
-	gm.albedo_color = Color(0.45, 0.85, 0.4, 0.6)
-	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	for i in 8:
-		var g := MeshInstance3D.new()
-		var b := BoxMesh.new()
-		b.size = Vector3(0.9, 0.03, 0.9)
-		g.mesh = b
-		g.material_override = gm
-		g.visible = false
-		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(g)
-		ghosts.append(g)
+	rng.seed = 11
+	var petal := [Color("ffffff"), Color("ffd1e1"), Color("fff3a8")]
+	for i in 26:      # hellere Grasflecken
+		var p := Vector2(rng.randf() * vp.x, rng.randf() * vp.y)
+		c.draw_circle(p, rng.randf_range(30, 90), Color(1, 1, 0.8, 0.10))
+	for i in 46:      # Blümchen
+		var p := Vector2(rng.randf() * vp.x, rng.randf() * vp.y)
+		var col: Color = petal[rng.randi() % 3]
+		for a in 5:
+			c.draw_circle(p + Vector2.from_angle(a * TAU / 5) * 5.0, 4.0, col)
+		c.draw_circle(p, 3.0, Color("ffc94a"))
+	if tray_rect.size.y > 0:
+		_rrect(c, tray_rect, Color(1, 1, 1, 0.32), 30)
 
 
-func _box(parent: Node3D, pos: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var b := BoxMesh.new()
-	b.size = size
-	mi.mesh = b
-	mi.position = pos
-	mi.material_override = Animals.mat(color)
-	parent.add_child(mi)
-	return mi
+func _paint_icon(c: Node2D, t: String, center: Vector2, s: float) -> void:
+	if tile_tex.has(t):
+		var tex: Texture2D = tile_tex[t]
+		var sz := Vector2.ONE * s * (1.0 if t == "#" else 0.86)
+		c.draw_texture_rect(tex, Rect2(center - sz / 2.0, sz), false)
+		return
+	match t:
+		"s":
+			for i in 8:
+				var d := Vector2.from_angle(i * TAU / 8)
+				c.draw_line(center + d * s * 0.24, center + d * s * 0.34, Color("ffb72e"), s * 0.06, true)
+			c.draw_circle(center, s * 0.19, Color("ffb72e"))
+			c.draw_circle(center, s * 0.15, Color("ffd34a"))
+		"w":
+			_rrect(c, Rect2(center - Vector2(s * 0.36, s * 0.26), Vector2(s * 0.72, s * 0.52)), Color("7cc8f2"), s * 0.26)
+			_rrect(c, Rect2(center - Vector2(s * 0.28, s * 0.2), Vector2(s * 0.46, s * 0.3)), Color("a8e0fb"), s * 0.15)
+		"k":
+			_rrect(c, Rect2(center - Vector2(s * 0.34, s * 0.25), Vector2(s * 0.68, s * 0.5)), Color("d9608e"), s * 0.14)
+			_rrect(c, Rect2(center - Vector2(s * 0.3, s * 0.21), Vector2(s * 0.6, s * 0.42)), Color("f58fb5"), s * 0.11)
+			c.draw_circle(center, s * 0.035, Color("d9608e"))
+		"#":
+			c.draw_circle(center + Vector2(-0.18, 0.1) * s, s * 0.24, Color("4f9d4a"))
+			c.draw_circle(center + Vector2(0.18, 0.12) * s, s * 0.22, Color("4f9d4a"))
+			c.draw_circle(center + Vector2(0, -0.08) * s, s * 0.28, Color("5fae57"))
+			c.draw_circle(center + Vector2(-0.08, -0.14) * s, s * 0.05, Color("ffd1e1"))
+			c.draw_circle(center + Vector2(0.14, 0.04) * s, s * 0.05, Color("fff3a8"))
+
+
+func _paint_board(c: Node2D) -> void:
+	if L.is_empty():
+		return
+	var size := Vector2(cols, rows) * cell
+	var pad := cell * 0.16
+	_rrect(c, Rect2(origin - Vector2(pad, pad - 8), size + Vector2(pad, pad) * 2), Color("d96d5a"), cell * 0.3)
+	_rrect(c, Rect2(origin - Vector2(pad, pad), size + Vector2(pad, pad) * 2), Color("ff8f7a"), cell * 0.3)
+	_rrect(c, Rect2(origin - Vector2(4, 4), size + Vector2(8, 8)), Color("ffd9c4"), cell * 0.16)
+	for y in rows:
+		for x in cols:
+			var r := Rect2(origin + Vector2(x, y) * cell + Vector2(3, 3), Vector2(cell - 6, cell - 6))
+			var t := tile_at(x, y) if not is_hole(x, y) else "#"
+			if t == "#":
+				_rrect(c, r, Color("9fd484"), cell * 0.16)
+				_paint_icon(c, "#", r.get_center(), cell)
+				continue
+			_rrect(c, r, TILE_BG.get(t, Color("fff0d9") if (x + y) % 2 == 1 else Color("fff8ec")), cell * 0.16)
+			if TILE_BG.has(t):
+				_paint_icon(c, t, r.get_center(), cell)
+
+
+func _paint_ghost(c: Node2D) -> void:
+	for g in ghost_cells:
+		var r := Rect2(origin + Vector2(g) * cell + Vector2(5, 5), Vector2(cell - 10, cell - 10))
+		_rrect(c, r, Color(0.45, 0.85, 0.4, 0.55), cell * 0.16)
+
+
+## Kleine Marken, damit Sonderfelder auch unter einem Tier sichtbar bleiben.
+func _paint_badges(c: Node2D) -> void:
+	if L.is_empty():
+		return
+	var m := occupancy()
+	for y in rows:
+		for x in cols:
+			var t := tile_at(x, y)
+			if TILE_BG.has(t) and m.has(Vector2i(x, y)):
+				var p := origin + (Vector2(x, y) + Vector2(0.82, 0.8)) * cell
+				c.draw_circle(p + Vector2(0, 2), cell * 0.15, Color(0, 0, 0, 0.15))
+				c.draw_circle(p, cell * 0.15, Color.WHITE)
+				_paint_icon(c, t, p, cell * 0.3)
 
 
 func _style(color: Color, radius := 22, pad := 14) -> StyleBoxFlat:
@@ -364,8 +408,8 @@ func tile_at(x: int, y: int) -> String:
 	return L.tiles[y][x]
 
 
-func cell_pos(g: Vector2i) -> Vector3:
-	return Vector3(g.x - cols / 2.0, 0, g.y - rows / 2.0)
+func cell_pos(g: Vector2i) -> Vector2:
+	return origin + Vector2(g) * cell
 
 
 func load_level(n: int) -> void:
@@ -376,19 +420,17 @@ func load_level(n: int) -> void:
 	won = false
 	moves = 0
 	drag = null
-	_ghost(null, Vector2i.ZERO)
+	ghost_cells.clear()
 	_save()
 	win_panel.visible = false
 	lvl_panel.visible = false
 	lvl_label.text = "Level %d / %d" % [n + 1, Levels.LEVELS.size()]
 	hint.text = L.get("hint", "Alle Tiere müssen auf die Decke – und zufrieden sein.")
-	for c in board_root.get_children():
+	for c in fx.get_children():
 		c.queue_free()
 	for p in pieces:
 		p.queue_free()
 	pieces.clear()
-	badges.clear()
-	_build_board()
 
 	var by := {}
 	var order: Array = []
@@ -420,112 +462,69 @@ func load_level(n: int) -> void:
 	_layout(false)
 
 
-func _build_board() -> void:
-	_box(board_root, Vector3(0, -0.06, 0), Vector3(cols + 0.5, 0.08, rows + 0.5), Color("ff8f7a"))
-	_box(board_root, Vector3(0, -0.045, 0), Vector3(cols + 0.3, 0.08, rows + 0.3), Color("ffb3a3"))
-	for y in rows:
-		for x in cols:
-			var c := cell_pos(Vector2i(x, y)) + Vector3(0.5, 0, 0.5)
-			if is_hole(x, y):
-				_box(board_root, c + Vector3(0, -0.02, 0), Vector3(1, 0.06, 1), Color("8fcf78"))
-				Animals.ball(board_root, c + Vector3(-0.17, 0.12, 0.1), Vector3(0.5, 0.42, 0.5), Color("4f9d4a"))
-				Animals.ball(board_root, c + Vector3(0.18, 0.1, 0.12), Vector3(0.46, 0.36, 0.46), Color("4f9d4a"))
-				Animals.ball(board_root, c + Vector3(0, 0.2, -0.1), Vector3(0.6, 0.52, 0.6), Color("5fae57"))
-				Animals.ball(board_root, c + Vector3(-0.1, 0.44, -0.05), Vector3(0.12, 0.08, 0.12), Color("ffd1e1"))
-				Animals.ball(board_root, c + Vector3(0.2, 0.3, 0.14), Vector3(0.12, 0.08, 0.12), Color("fff3a8"))
-				Animals.ball(board_root, c + Vector3(-0.24, 0.3, 0.2), Vector3(0.1, 0.07, 0.1), Color.WHITE)
-				continue
-			var t := tile_at(x, y)
-			var col: Color = TILE_BG.get(t, Color("fff0d9") if (x + y) % 2 == 1 else Color("fff8ec"))
-			_box(board_root, c + Vector3(0, -0.02, 0), Vector3(0.96, 0.06, 0.96), col)
-			if TILE_BG.has(t):
-				var icon := Animals.tile_icon(t)
-				icon.position = c + Vector3(0, 0.02, 0)
-				board_root.add_child(icon)
-				var b := Node3D.new()
-				b.position = c + Vector3(0.3, 0.78, -0.3)
-				Animals.ball(b, Vector3.ZERO, Vector3(0.36, 0.03, 0.36), Color.WHITE)
-				var bi := Animals.tile_icon(t)
-				bi.scale = Vector3.ONE * 0.36
-				bi.position.y = 0.02
-				b.add_child(bi)
-				b.visible = false
-				board_root.add_child(b)
-				badges[Vector2i(x, y)] = b
-
-
 # ---------- Anordnung ----------
 
 func _layout(animated := true) -> void:
 	if pieces.is_empty():
 		return
 	var vp := get_viewport().get_visible_rect().size
-	var aspect := vp.x / vp.y
-	var c := cos(deg_to_rad(TILT))
-	var f := (top_box.size.y + 34.0) / vp.y
-	var wv: float = max(cols + 1.0, 5.2)
-	var fixed := rows * c + 0.5 + (3.3 if pieces.size() > 6 else 2.8) + 0.3
-	var size: float = max(wv / aspect, fixed / (1.0 - f))
-	var top_u := f * size
-	cam.size = size
-	var zc := -rows / 2.0 - (-size / 2.0 + top_u + 0.35) / c
-	var back := Vector3(0, cos(deg_to_rad(TILT)), sin(deg_to_rad(TILT)))
-	cam.position = Vector3(0, 0, zc) + back * 30.0
+	var top: float = top_box.size.y + 44.0
+	var tray_min := 300.0 if pieces.size() > 6 else 250.0
+	cell = floor(min(min((vp.x - 70.0) / cols, (vp.y - top - tray_min - 60.0) / rows), 150.0))
+	origin = Vector2((vp.x - cols * cell) / 2.0, top + cell * 0.16)
+	var y0 := origin.y + rows * cell + cell * 0.16 + 26.0
+	tray_rect = Rect2(16, y0, vp.x - 32, vp.y - y0 - 16)
 
-	# Ablage unter der Decke
-	var z0 := rows / 2.0 + 0.75
-	var z1 := zc + (size / 2.0 - 0.2) / c
-	var tw: float = min(size * aspect - 0.5, 9.0)
-	tray_mat.mesh.size = Vector3(tw, 0.04, z1 - z0)
-	tray_mat.position = Vector3(0, -0.06, (z0 + z1) / 2.0)
-	var gap := 0.28
-	var s := 0.66
+	var gap := 22.0
+	var tc := cell * 0.66
 	var rows_out: Array = []
-	while s > 0.2:
+	while tc > 20.0:
 		rows_out = [[]]
 		var x := 0.0
 		var total := 0.0
 		var row_h := 0.0
 		for p in pieces:
-			if x > 0.0 and x + p.w * s > tw - 0.5:
+			if x > 0.0 and x + p.w * tc > tray_rect.size.x - 40.0:
 				rows_out.append([])
 				total += row_h + gap
 				x = 0.0
 				row_h = 0.0
 			rows_out[-1].append(p)
-			x += p.w * s + gap
-			row_h = max(row_h, p.h * s)
+			x += p.w * tc + gap
+			row_h = max(row_h, p.h * tc)
 		total += row_h
-		if total <= z1 - z0 - 0.5:
+		if total <= tray_rect.size.y - 36.0:
 			break
-		s -= 0.03
-	tray_scale = s
-	var total_h := 0.0
+		tc -= 3.0
+	tray_scale = tc / cell
 	var heights: Array = []
+	var total_h := gap * (rows_out.size() - 1)
 	for r in rows_out:
 		var mh := 0.0
 		for p in r:
-			mh = max(mh, p.h * s)
+			mh = max(mh, p.h * tc)
 		heights.append(mh)
 		total_h += mh
-	total_h += gap * (rows_out.size() - 1)
-	var z := (z0 + z1) / 2.0 - total_h / 2.0
+	var y := tray_rect.get_center().y - total_h / 2.0
 	for i in rows_out.size():
 		var rw := -gap
 		for p in rows_out[i]:
-			rw += p.w * s + gap
-		var x := -rw / 2.0
+			rw += p.w * tc + gap
+		var x := vp.x / 2.0 - rw / 2.0
 		for p in rows_out[i]:
-			p.home = Vector3(x, 0.02, z + (heights[i] - p.h * s) / 2.0)
-			x += p.w * s + gap
-		z += heights[i] + gap
+			p.home = Vector2(x, y + (heights[i] - p.h * tc) / 2.0)
+			x += p.w * tc + gap
+		y += heights[i] + gap
 	for p in pieces:
+		p.set_cell(cell)
 		if drag != null and drag.p == p:
 			continue
 		if p.placed:
 			p.move_to(cell_pos(p.grid), 1.0, 0.16 if animated else 0.0)
 		else:
-			p.move_to(p.home, s, 0.16 if animated else 0.0)
+			p.move_to(p.home, tray_scale, 0.16 if animated else 0.0)
+	for n in [bg, board, ghost, badges]:
+		n.queue_redraw()
 
 
 # ---------- Regeln ----------
@@ -549,7 +548,7 @@ func fits(p, g: Vector2i) -> bool:
 
 
 func wish_of(p):
-	var w = Animals.SPECIES[p.sp].get("wish")
+	var w = Species.SPECIES[p.sp].get("wish")
 	if w == null:
 		return null
 	if w.t in ["not_near", "near"]:
@@ -590,8 +589,7 @@ func _refresh() -> void:
 		if not p.placed or not ok:
 			all_ok = false
 		p.set_mood("awake" if not p.placed else ("happy" if ok else "grumpy"))
-	for g in badges:
-		badges[g].visible = m.has(g)
+	badges.queue_redraw()
 
 	for c in chips.get_children():
 		chips.remove_child(c)
@@ -622,13 +620,13 @@ func _refresh() -> void:
 		dot.custom_minimum_size = Vector2(26, 26)
 		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		var ds := StyleBoxFlat.new()
-		ds.bg_color = Animals.SPECIES[p.sp].body
+		ds.bg_color = Species.SPECIES[p.sp].color
 		ds.set_corner_radius_all(9)
 		ds.set_border_width_all(3)
-		ds.border_color = Animals.SPECIES[p.sp].body.darkened(0.3)
+		ds.border_color = Species.SPECIES[p.sp].color.darkened(0.3)
 		dot.add_theme_stylebox_override("panel", ds)
 		hb.add_child(dot)
-		hb.add_child(_label("%s: %s" % [Animals.SPECIES[p.sp].name, w.text], 22))
+		hb.add_child(_label("%s: %s" % [Species.SPECIES[p.sp].name, w.text], 22))
 		chips.add_child(chip)
 	if all_ok and not won:
 		_win()
@@ -641,50 +639,37 @@ func _win() -> void:
 	_play("win")
 	var my_lvl := lvl
 	for p in pieces:
-		var z := Label3D.new()
-		z.text = "z"
-		z.font_size = 72
-		z.modulate = Color.WHITE
-		z.pixel_size = 0.005
-		z.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		z.no_depth_test = true
-		z.outline_size = 14
-		z.outline_modulate = Color(0, 0, 0, 0.25)
-		z.position = cell_pos(p.grid + p.cells[0]) + Vector3(0.8, 0.9, 0.2)
-		board_root.add_child(z)
+		var z := _label("z", int(cell * 0.4), Color.WHITE)
+		z.add_theme_color_override("font_outline_color", Color(0.3, 0.25, 0.4, 0.5))
+		z.add_theme_constant_override("outline_size", 8)
+		z.position = cell_pos(p.grid + p.cells[0]) + Vector2(cell * 0.6, -cell * 0.1)
+		fx.add_child(z)
 		var tw := z.create_tween().set_parallel()
-		tw.tween_property(z, "position", z.position + Vector3(0.3, 0.6, -0.9), 1.6)
-		tw.tween_property(z, "modulate:a", 0.0, 1.6)
+		tw.tween_property(z, "position", z.position + Vector2(cell * 0.3, -cell * 0.8), 1.8)
+		tw.tween_property(z, "modulate:a", 0.0, 1.8)
 		p.pop()
 	var last := lvl == Levels.LEVELS.size() - 1
 	win_text.text = ("Geschafft – alle %d Wiesen sind voller glücklicher Tiere!" % Levels.LEVELS.size()) if last \
 		else "Level %d gelöst in %d Zügen." % [lvl + 1, moves]
 	next_btn.text = "Nochmal von vorn" if last else "Nächstes Level"
-	await get_tree().create_timer(1.3).timeout
+	await get_tree().create_timer(1.4).timeout
 	if won and lvl == my_lvl:
 		win_panel.visible = true
 
 
 # ---------- Eingabe ----------
 
-func _ground(screen: Vector2, y := 0.2) -> Vector3:
-	var o := cam.project_ray_origin(screen)
-	var d := cam.project_ray_normal(screen)
-	return o + d * ((y - o.y) / d.y)
-
-
-func _pick(screen: Vector2):
+func _pick(pos: Vector2):
 	var best = null
-	for p in pieces:
-		var pt := _ground(screen, 0.25 * p.scale.x)
-		var loc: Vector3 = (pt - p.position) / p.scale.x
-		var c := Vector2i(floori(loc.x), floori(loc.z))
-		if c in p.cells:
-			return {"p": p, "grab": Vector2(loc.x, loc.z)}
+	for i in range(pieces.size() - 1, -1, -1):
+		var p = pieces[i]
+		var loc: Vector2 = (pos - p.position) / (cell * p.scale.x)
+		if Vector2i(floori(loc.x), floori(loc.y)) in p.cells:
+			return {"p": p, "grab": loc}
 		# in der Ablage etwas grosszügiger greifen
 		if not p.placed and best == null:
 			for q: Vector2i in p.cells:
-				if Vector2(loc.x, loc.z).distance_to(Vector2(q) + Vector2(0.5, 0.5)) < 0.75:
+				if loc.distance_to(Vector2(q) + Vector2(0.5, 0.5)) < 0.8:
 					best = {"p": p, "grab": Vector2(q) + Vector2(0.5, 0.5)}
 	return best
 
@@ -710,8 +695,10 @@ func _unhandled_input(e: InputEvent) -> void:
 			var p = drag.p
 			p.placed = false
 			p.stop_move()
+			p.set_dragging(true)
+			pieces_root.move_child(p, -1)
 			var tw: Tween = p.create_tween()
-			tw.tween_property(p, "scale", Vector3.ONE, 0.12)
+			tw.tween_property(p, "scale", Vector2.ONE, 0.12)
 			_refresh()
 
 
@@ -719,32 +706,30 @@ func _process(_delta: float) -> void:
 	if drag == null or not drag.moved:
 		return
 	var p = drag.p
-	var pt := _ground(drag.pos, 0.0)
-	if touch:
-		pt.z -= 0.7
 	var s: float = p.scale.x
-	p.position = Vector3(pt.x - drag.grab.x * s, LIFT, pt.z - drag.grab.y * s)
-	var g := Vector2i(roundi(p.position.x + cols / 2.0), roundi(p.position.z + rows / 2.0))
+	p.position = drag.pos - drag.grab * cell * s - Vector2(0, cell * 0.7 if touch else 0.0)
+	var g := Vector2i(((p.position - origin) / cell).round())
 	drag.target = g if fits(p, g) else null
-	_ghost(p if drag.target != null else null, g)
+	_set_ghost(p if drag.target != null else null, g)
 
 
-func _ghost(p, g: Vector2i) -> void:
-	for i in ghosts.size():
-		var on: bool = p != null and i < p.cells.size()
-		ghosts[i].visible = on
-		if on:
-			ghosts[i].position = cell_pos(g + p.cells[i]) + Vector3(0.5, 0.03, 0.5)
+func _set_ghost(p, g: Vector2i) -> void:
+	ghost_cells.clear()
+	if p != null:
+		for c: Vector2i in p.cells:
+			ghost_cells.append(c + g)
+	ghost.queue_redraw()
 
 
 func _release() -> void:
 	var d = drag
 	var p = d.p
 	drag = null
-	_ghost(null, Vector2i.ZERO)
+	_set_ghost(null, Vector2i.ZERO)
 	if not d.moved:
 		_tap(p, d.grab)
 		return
+	p.set_dragging(false)
 	if d.target != null:
 		p.placed = true
 		p.grid = d.target
@@ -815,7 +800,7 @@ func _debug_mouse(pos: Vector2, pressed = null) -> void:
 func _debug_selftest() -> void:
 	await get_tree().create_timer(0.3).timeout
 	var p = pieces[0]
-	var grab := func(): return cam.unproject_position(p.position + Vector3(p.cells[0].x + 0.5, 0.25, p.cells[0].y + 0.5) * p.scale.x)
+	var grab := func(): return p.position + (Vector2(p.cells[0]) + Vector2(0.5, 0.5)) * cell * p.scale.x
 	var k0: int = p.k
 	var a: Vector2 = grab.call()
 	await _debug_mouse(a, true)
@@ -828,7 +813,7 @@ func _debug_selftest() -> void:
 			if target.x < 0 and fits(p, Vector2i(x, y)):
 				target = Vector2i(x, y)
 	a = grab.call()
-	var b := cam.unproject_position(cell_pos(target + p.cells[0]) + Vector3(0.5, 0, 0.5))
+	var b := cell_pos(target + p.cells[0]) + Vector2(0.5, 0.5) * cell
 	await _debug_mouse(a, true)
 	for i in 9:
 		await _debug_mouse(a.lerp(b, i / 8.0))
