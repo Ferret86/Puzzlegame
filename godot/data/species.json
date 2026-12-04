@@ -1,0 +1,228 @@
+{
+ "cat": {
+  "body": "#b9b4cc",
+  "line": "#6c6688",
+  "light": "#e9e5f3",
+  "wish": {
+   "t": "headOn",
+   "v": "s"
+  },
+  "deco": true,
+  "tail": false
+ },
+ "frog": {
+  "body": "#86cf6e",
+  "line": "#3f8a3a",
+  "light": "#c9efb0",
+  "wish": {
+   "t": "headOn",
+   "v": "w"
+  },
+  "deco": true,
+  "tail": false
+ },
+ "fox": {
+  "body": "#f28c3a",
+  "line": "#a8521a",
+  "light": "#fff3e6",
+  "wish": {
+   "t": "headOn",
+   "v": "k"
+  },
+  "deco": false,
+  "tail": true
+ },
+ "penguin": {
+  "body": "#46557e",
+  "line": "#262f4d",
+  "light": "#ffffff",
+  "paw": "#ffa63d",
+  "wish": {
+   "t": "avoid",
+   "v": "s"
+  },
+  "deco": false,
+  "tail": false
+ },
+ "bunny": {
+  "body": "#f7efe4",
+  "line": "#b39a82",
+  "light": "#ffffff",
+  "wish": {
+   "t": "notNear",
+   "v": "dachshund"
+  },
+  "deco": false,
+  "tail": true
+ },
+ "chick": {
+  "body": "#ffdc5e",
+  "line": "#c79a1e",
+  "light": "#fff3b8",
+  "paw": "#ffa63d",
+  "wish": {
+   "t": "near",
+   "v": "bunny"
+  },
+  "deco": false,
+  "tail": false
+ },
+ "hedgehog": {
+  "body": "#8d6748",
+  "line": "#573a25",
+  "light": "#f0d6b5",
+  "deco": true,
+  "tail": false
+ },
+ "dachshund": {
+  "body": "#bf7a45",
+  "line": "#75431f",
+  "light": "#e6b88a",
+  "deco": true,
+  "tail": false
+ },
+ "panda": {
+  "body": "#fbfaf6",
+  "line": "#4a4750",
+  "light": "#35323b",
+  "dark": "#35323b",
+  "deco": false,
+  "tail": false
+ },
+ "pig": {
+  "body": "#f9b9c8",
+  "line": "#c26d86",
+  "light": "#ffdbe4",
+  "snout": "#f48fab",
+  "deco": false,
+  "tail": true
+ },
+ "hamster": {
+  "body": "#f4c27d",
+  "line": "#b37a36",
+  "light": "#fff6e6",
+  "wish": {
+   "t": "headOn",
+   "v": "k"
+  },
+  "deco": false,
+  "tail": false
+ },
+ "bear": {
+  "body": "#b98a5e",
+  "line": "#70482a",
+  "light": "#ecd2ae",
+  "deco": false,
+  "tail": false
+ },
+ "owl": {
+  "body": "#a98a6e",
+  "line": "#62492f",
+  "light": "#f6e8cf",
+  "paw": "#ffa63d",
+  "wish": {
+   "t": "avoid",
+   "v": "s"
+  },
+  "deco": true,
+  "tail": false
+ },
+ "squirrel": {
+  "body": "#cf6f3f",
+  "line": "#7f3b1c",
+  "light": "#ffe9d2",
+  "wish": {
+   "t": "notNear",
+   "v": "fox"
+  },
+  "deco": false,
+  "tail": true
+ },
+ "lion": {
+  "body": "#f6c75f",
+  "line": "#b0782a",
+  "light": "#fff3d6",
+  "mane": "#cf7a30",
+  "wish": {
+   "t": "headOn",
+   "v": "s"
+  },
+  "deco": false,
+  "tail": true
+ },
+ "elephant": {
+  "body": "#aebbd2",
+  "line": "#65748f",
+  "light": "#cdd7e8",
+  "wish": {
+   "t": "headOn",
+   "v": "w"
+  },
+  "deco": false,
+  "tail": false
+ },
+ "monkey": {
+  "body": "#96664a",
+  "line": "#57351f",
+  "light": "#f3d5b0",
+  "wish": {
+   "t": "near",
+   "v": "panda"
+  },
+  "deco": false,
+  "tail": true
+ },
+ "duck": {
+  "body": "#fffdf2",
+  "line": "#c9b98f",
+  "light": "#ffffff",
+  "paw": "#ffa63d",
+  "wish": {
+   "t": "headOn",
+   "v": "k"
+  },
+  "deco": false,
+  "tail": false
+ },
+ "turtle": {
+  "body": "#8fd596",
+  "line": "#3f8f55",
+  "light": "#d2f2c2",
+  "shell": "#4fae6a",
+  "wish": {
+   "t": "headOn",
+   "v": "s"
+  },
+  "deco": true,
+  "tail": false
+ },
+ "beaver": {
+  "body": "#8f5f3e",
+  "line": "#56341c",
+  "light": "#ecd2ae",
+  "deco": false,
+  "tail": true
+ },
+ "otter": {
+  "body": "#b89272",
+  "line": "#6b4a30",
+  "light": "#f6e6cd",
+  "wish": {
+   "t": "near",
+   "v": "beaver"
+  },
+  "deco": false,
+  "tail": true
+ },
+ "fish": {
+  "body": "#ff9a5a",
+  "line": "#c9602a",
+  "light": "#fff3e6",
+  "wish": {
+   "t": "avoid",
+   "v": "s"
+  },
+  "deco": true,
+  "tail": true
+ }
+}

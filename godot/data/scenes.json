@@ -1,0 +1,1455 @@
+{
+ "pad": 0.15,
+ "scenes": {
+  "pets": {
+   "g": "#ecd0a5",
+   "base": "floor",
+   "paths": [],
+   "deco": [
+    {
+     "name": "sofa_ff9f8f",
+     "x": 14,
+     "y": 23,
+     "w": 210,
+     "cls": "",
+     "r": -4,
+     "tex": "res://art/scenery/sofa_ff9f8f.png",
+     "pad": 0.15
+    },
+    {
+     "name": "chair_8fc7e8",
+     "x": 88,
+     "y": 19,
+     "w": 112,
+     "cls": "",
+     "r": -24,
+     "tex": "res://art/scenery/chair_8fc7e8.png",
+     "pad": 0.15
+    },
+    {
+     "name": "table",
+     "x": 14,
+     "y": 53,
+     "w": 104,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/table.png",
+     "pad": 0.15
+    },
+    {
+     "name": "tank",
+     "x": 88,
+     "y": 45,
+     "w": 178,
+     "cls": "",
+     "r": 4,
+     "tex": "res://art/scenery/tank.png",
+     "pad": 0.15
+    },
+    {
+     "name": "shelf",
+     "x": 88,
+     "y": 95,
+     "w": 230,
+     "cls": "",
+     "r": -2,
+     "tex": "res://art/scenery/shelf.png",
+     "pad": 0.15
+    },
+    {
+     "name": "shelf",
+     "x": 40,
+     "y": 2,
+     "w": 220,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/shelf.png",
+     "pad": 0.15
+    },
+    {
+     "name": "plant",
+     "x": 3,
+     "y": 6,
+     "w": 100,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/plant.png",
+     "pad": 0.15
+    },
+    {
+     "name": "plant",
+     "x": 97,
+     "y": 5,
+     "w": 92,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/plant.png",
+     "pad": 0.15
+    },
+    {
+     "name": "plant",
+     "x": 98,
+     "y": 70,
+     "w": 96,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/plant.png",
+     "pad": 0.15
+    },
+    {
+     "name": "plant",
+     "x": 3,
+     "y": 93,
+     "w": 92,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/plant.png",
+     "pad": 0.15
+    },
+    {
+     "name": "catbed_c9b6ff",
+     "x": 13,
+     "y": 78,
+     "w": 112,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/catbed_c9b6ff.png",
+     "pad": 0.15
+    },
+    {
+     "name": "scratch",
+     "x": 27,
+     "y": 93,
+     "w": 72,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/scratch.png",
+     "pad": 0.15
+    },
+    {
+     "name": "bowl_7cc8f2",
+     "x": 78,
+     "y": 68,
+     "w": 50,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/bowl_7cc8f2.png",
+     "pad": 0.15
+    },
+    {
+     "name": "wbowl",
+     "x": 84,
+     "y": 72,
+     "w": 50,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/wbowl.png",
+     "pad": 0.15
+    },
+    {
+     "name": "yarn_ff9fc0",
+     "x": 22,
+     "y": 66,
+     "w": 50,
+     "cls": "",
+     "r": 20,
+     "tex": "res://art/scenery/yarn_ff9fc0.png",
+     "pad": 0.15
+    },
+    {
+     "name": "bone",
+     "x": 75,
+     "y": 56,
+     "w": 44,
+     "cls": "",
+     "r": 32,
+     "tex": "res://art/scenery/bone.png",
+     "pad": 0.15
+    },
+    {
+     "name": "ball",
+     "x": 70,
+     "y": 93,
+     "w": 44,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/scenery/ball.png",
+     "pad": 0.15
+    },
+    {
+     "name": "mouse",
+     "x": 24,
+     "y": 40,
+     "w": 36,
+     "cls": "crawl",
+     "r": -30,
+     "tex": "res://art/scenery/mouse.png",
+     "pad": 0.15
+    },
+    {
+     "name": "robot",
+     "x": 66,
+     "y": 13,
+     "w": 62,
+     "cls": "crawl slow",
+     "r": 170,
+     "tex": "res://art/scenery/robot.png",
+     "pad": 0.15
+    },
+    {
+     "name": "slippers",
+     "x": 7,
+     "y": 38,
+     "w": 54,
+     "cls": "",
+     "r": 15,
+     "tex": "res://art/scenery/slippers.png",
+     "pad": 0.15
+    },
+    {
+     "name": "trail_b89a6e",
+     "x": 22,
+     "y": 13,
+     "w": 140,
+     "cls": "",
+     "r": 22,
+     "tex": "res://art/scenery/trail_b89a6e.png",
+     "pad": 0.15
+    },
+    {
+     "name": "trail_b89a6e",
+     "x": 80,
+     "y": 84,
+     "w": 130,
+     "cls": "",
+     "r": -160,
+     "tex": "res://art/scenery/trail_b89a6e.png",
+     "pad": 0.15
+    },
+    {
+     "name": "catbed_ffb3a3",
+     "x": 92,
+     "y": 58,
+     "w": 84,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/catbed_ffb3a3.png",
+     "pad": 0.15
+    },
+    {
+     "name": "yarn_7cc8f2",
+     "x": 8,
+     "y": 64,
+     "w": 36,
+     "cls": "",
+     "r": 200,
+     "tex": "res://art/scenery/yarn_7cc8f2.png",
+     "pad": 0.15
+    }
+   ],
+   "fly": []
+  },
+  "forest": {
+   "g": "#93cf8a",
+   "base": "grass",
+   "ground": "linear-gradient(160deg,#a8dc9c,#80c27c)",
+   "grass": [
+    "#3f8f55",
+    "#fff",
+    "#ffe17a"
+   ],
+   "tufts": [
+    "#4fa55f",
+    "#74c47f"
+   ],
+   "paths": [
+    {
+     "kind": "water",
+     "d": "M70 -6 C 78 14 99 18 108 36"
+    },
+    {
+     "kind": "water",
+     "d": "M-8 58 C 6 62 12 82 3 108"
+    }
+   ],
+   "deco": [
+    {
+     "name": "wstone",
+     "x": 88.6,
+     "y": 15.8,
+     "w": 34,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/wstone.png",
+     "pad": 0.15
+    },
+    {
+     "name": "wstone",
+     "x": 78,
+     "y": 6.5,
+     "w": 26,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/wstone.png",
+     "pad": 0.15
+    },
+    {
+     "name": "wstone",
+     "x": 6.1,
+     "y": 74.8,
+     "w": 34,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/wstone.png",
+     "pad": 0.15
+    },
+    {
+     "name": "wstone",
+     "x": 8,
+     "y": 90,
+     "w": 24,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/wstone.png",
+     "pad": 0.15
+    },
+    {
+     "name": "forest_tree",
+     "x": 4,
+     "y": 9,
+     "w": 190,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/tree.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_tree2",
+     "x": 97,
+     "y": 52,
+     "w": 210,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/tree2.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_tree",
+     "x": 95,
+     "y": 92,
+     "w": 186,
+     "cls": "breeze",
+     "r": 90,
+     "tex": "res://art/forest/tree.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_tree2",
+     "x": 23,
+     "y": 5,
+     "w": 130,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/tree2.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_tree",
+     "x": 16,
+     "y": 47,
+     "w": 150,
+     "cls": "breeze",
+     "r": 200,
+     "tex": "res://art/forest/tree.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_pine",
+     "x": 14,
+     "y": 25,
+     "w": 150,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/pine.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_pine2",
+     "x": 88,
+     "y": 68,
+     "w": 156,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/pine2.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_pine",
+     "x": 22,
+     "y": 93,
+     "w": 166,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/pine.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_pine2",
+     "x": 60,
+     "y": 3,
+     "w": 136,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/pine2.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_pine",
+     "x": 99,
+     "y": 24,
+     "w": 146,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/pine.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_stump",
+     "x": 21,
+     "y": 36,
+     "w": 96,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/forest/stump.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_log",
+     "x": 80,
+     "y": 81,
+     "w": 170,
+     "cls": "",
+     "r": -15,
+     "tex": "res://art/forest/log.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_mushrooms",
+     "x": 25,
+     "y": 28,
+     "w": 84,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/forest/mushrooms.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_shroom_red",
+     "x": 77,
+     "y": 44,
+     "w": 56,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/forest/shroom_red.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_mushrooms",
+     "x": 17,
+     "y": 74,
+     "w": 90,
+     "cls": "bob",
+     "r": 120,
+     "tex": "res://art/forest/mushrooms.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_shroom_purple",
+     "x": 85,
+     "y": 91,
+     "w": 50,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/forest/shroom_purple.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_shroom_orange",
+     "x": 73,
+     "y": 58,
+     "w": 44,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/forest/shroom_orange.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_fern",
+     "x": 9,
+     "y": 40,
+     "w": 92,
+     "cls": "breeze",
+     "r": 0,
+     "tex": "res://art/forest/fern.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_fern",
+     "x": 91,
+     "y": 40,
+     "w": 86,
+     "cls": "breeze",
+     "r": 40,
+     "tex": "res://art/forest/fern.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_fern",
+     "x": 27,
+     "y": 82,
+     "w": 88,
+     "cls": "breeze",
+     "r": 80,
+     "tex": "res://art/forest/fern.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_fern",
+     "x": 74,
+     "y": 96,
+     "w": 86,
+     "cls": "breeze",
+     "r": 160,
+     "tex": "res://art/forest/fern.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_bush_berry",
+     "x": 27,
+     "y": 62,
+     "w": 100,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/forest/bush_berry.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_bush_blue",
+     "x": 76,
+     "y": 30,
+     "w": 92,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/forest/bush_blue.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_rock",
+     "x": 12,
+     "y": 60,
+     "w": 74,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/forest/rock.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_rock",
+     "x": 83,
+     "y": 56,
+     "w": 60,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/forest/rock.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_daisy",
+     "x": 30,
+     "y": 44,
+     "w": 44,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/forest/daisy.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_daisy_pink",
+     "x": 72,
+     "y": 70,
+     "w": 40,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/forest/daisy_pink.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_daisy",
+     "x": 70,
+     "y": 22,
+     "w": 38,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/forest/daisy.webp",
+     "pad": 0
+    },
+    {
+     "name": "forest_daisy_pink",
+     "x": 10,
+     "y": 84,
+     "w": 42,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/forest/daisy_pink.webp",
+     "pad": 0
+    },
+    {
+     "name": "acorn",
+     "x": 15,
+     "y": 66,
+     "w": 20,
+     "cls": "",
+     "r": -30,
+     "tex": "res://art/scenery/acorn.png",
+     "pad": 0.15
+    },
+    {
+     "name": "acorn",
+     "x": 82,
+     "y": 62,
+     "w": 18,
+     "cls": "",
+     "r": 40,
+     "tex": "res://art/scenery/acorn.png",
+     "pad": 0.15
+    },
+    {
+     "name": "acorn",
+     "x": 24,
+     "y": 18,
+     "w": 16,
+     "cls": "",
+     "r": 100,
+     "tex": "res://art/scenery/acorn.png",
+     "pad": 0.15
+    },
+    {
+     "name": "leaf_ffb347",
+     "x": 19,
+     "y": 53,
+     "w": 18,
+     "cls": "",
+     "r": 30,
+     "tex": "res://art/scenery/leaf_ffb347.png",
+     "pad": 0.15
+    },
+    {
+     "name": "leaf_e8734a",
+     "x": 80,
+     "y": 64,
+     "w": 16,
+     "cls": "",
+     "r": 200,
+     "tex": "res://art/scenery/leaf_e8734a.png",
+     "pad": 0.15
+    },
+    {
+     "name": "leaf_ffd34a",
+     "x": 12,
+     "y": 88,
+     "w": 18,
+     "cls": "",
+     "r": 120,
+     "tex": "res://art/scenery/leaf_ffd34a.png",
+     "pad": 0.15
+    },
+    {
+     "name": "leaf_ffb347",
+     "x": 86,
+     "y": 12,
+     "w": 16,
+     "cls": "",
+     "r": 70,
+     "tex": "res://art/scenery/leaf_ffb347.png",
+     "pad": 0.15
+    },
+    {
+     "name": "snail",
+     "x": 72,
+     "y": 74,
+     "w": 34,
+     "cls": "crawl slow",
+     "r": -150,
+     "tex": "res://art/scenery/snail.png",
+     "pad": 0.15
+    },
+    {
+     "name": "ladybug",
+     "x": 20,
+     "y": 80,
+     "w": 20,
+     "cls": "crawl",
+     "r": 15,
+     "tex": "res://art/scenery/ladybug.png",
+     "pad": 0.15
+    }
+   ],
+   "fly": []
+  },
+  "lake": {
+   "g": "#6cc8f4",
+   "base": "water",
+   "paths": [],
+   "deco": [
+    {
+     "name": "isle",
+     "x": 2,
+     "y": 5,
+     "w": 340,
+     "cls": "",
+     "r": 20,
+     "tex": "res://art/scenery/isle.png",
+     "pad": 0.15
+    },
+    {
+     "name": "isle",
+     "x": 99,
+     "y": 97,
+     "w": 380,
+     "cls": "",
+     "r": 200,
+     "tex": "res://art/scenery/isle.png",
+     "pad": 0.15
+    },
+    {
+     "name": "isle",
+     "x": 99,
+     "y": 11,
+     "w": 250,
+     "cls": "",
+     "r": 120,
+     "tex": "res://art/scenery/isle.png",
+     "pad": 0.15
+    },
+    {
+     "name": "isle",
+     "x": 1,
+     "y": 93,
+     "w": 270,
+     "cls": "",
+     "r": -60,
+     "tex": "res://art/scenery/isle.png",
+     "pad": 0.15
+    },
+    {
+     "name": "treetop",
+     "x": 3,
+     "y": 4,
+     "w": 116,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/treetop.png",
+     "pad": 0.15
+    },
+    {
+     "name": "bush_fff",
+     "x": 9,
+     "y": 13,
+     "w": 58,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/bush_fff.png",
+     "pad": 0.15
+    },
+    {
+     "name": "treetop_ff6f6f",
+     "x": 97,
+     "y": 96,
+     "w": 124,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/treetop_ff6f6f.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pinetop",
+     "x": 90,
+     "y": 88,
+     "w": 84,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/pinetop.png",
+     "pad": 0.15
+    },
+    {
+     "name": "bush_ffb3cf",
+     "x": 98,
+     "y": 9,
+     "w": 70,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/bush_ffb3cf.png",
+     "pad": 0.15
+    },
+    {
+     "name": "fern",
+     "x": 4,
+     "y": 91,
+     "w": 62,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/fern.png",
+     "pad": 0.15
+    },
+    {
+     "name": "shroom_ff6f6f",
+     "x": 10,
+     "y": 96,
+     "w": 30,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/scenery/shroom_ff6f6f.png",
+     "pad": 0.15
+    },
+    {
+     "name": "daisy_fff",
+     "x": 93,
+     "y": 16,
+     "w": 26,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/scenery/daisy_fff.png",
+     "pad": 0.15
+    },
+    {
+     "name": "reed",
+     "x": 7,
+     "y": 40,
+     "w": 99,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/reed.png",
+     "pad": 0.15
+    },
+    {
+     "name": "reed",
+     "x": 94,
+     "y": 44,
+     "w": 99,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/reed.png",
+     "pad": 0.15
+    },
+    {
+     "name": "reed",
+     "x": 42,
+     "y": 98,
+     "w": 89,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/reed.png",
+     "pad": 0.15
+    },
+    {
+     "name": "reed",
+     "x": 62,
+     "y": 2,
+     "w": 89,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/reed.png",
+     "pad": 0.15
+    },
+    {
+     "name": "reed",
+     "x": 16,
+     "y": 16,
+     "w": 80,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/reed.png",
+     "pad": 0.15
+    },
+    {
+     "name": "reed",
+     "x": 84,
+     "y": 84,
+     "w": 86,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/reed.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pad_1",
+     "x": 14,
+     "y": 30,
+     "w": 56,
+     "cls": "",
+     "r": 30,
+     "tex": "res://art/scenery/pad_1.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pad_0",
+     "x": 20,
+     "y": 35,
+     "w": 40,
+     "cls": "",
+     "r": 200,
+     "tex": "res://art/scenery/pad_0.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pad_2",
+     "x": 85,
+     "y": 34,
+     "w": 58,
+     "cls": "",
+     "r": 100,
+     "tex": "res://art/scenery/pad_2.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pad_0",
+     "x": 79,
+     "y": 28,
+     "w": 38,
+     "cls": "",
+     "r": -50,
+     "tex": "res://art/scenery/pad_0.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pad_1",
+     "x": 10,
+     "y": 62,
+     "w": 50,
+     "cls": "",
+     "r": 170,
+     "tex": "res://art/scenery/pad_1.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pad_0",
+     "x": 89,
+     "y": 66,
+     "w": 46,
+     "cls": "",
+     "r": 20,
+     "tex": "res://art/scenery/pad_0.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pad_2",
+     "x": 25,
+     "y": 79,
+     "w": 46,
+     "cls": "",
+     "r": -80,
+     "tex": "res://art/scenery/pad_2.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pad_0",
+     "x": 73,
+     "y": 85,
+     "w": 50,
+     "cls": "",
+     "r": 60,
+     "tex": "res://art/scenery/pad_0.png",
+     "pad": 0.15
+    },
+    {
+     "name": "frogpad",
+     "x": 17,
+     "y": 49,
+     "w": 62,
+     "cls": "",
+     "r": -20,
+     "tex": "res://art/scenery/frogpad.png",
+     "pad": 0.15
+    },
+    {
+     "name": "frogpad",
+     "x": 86,
+     "y": 53,
+     "w": 56,
+     "cls": "",
+     "r": 30,
+     "tex": "res://art/scenery/frogpad.png",
+     "pad": 0.15
+    },
+    {
+     "name": "swim_duck",
+     "x": 80,
+     "y": 19,
+     "w": 150,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/swim_duck.png",
+     "pad": 0.15
+    },
+    {
+     "name": "swim_koi",
+     "x": 17,
+     "y": 70,
+     "w": 124,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/swim_koi.png",
+     "pad": 0.15
+    },
+    {
+     "name": "swim_koi",
+     "x": 68,
+     "y": 93,
+     "w": 104,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/swim_koi.png",
+     "pad": 0.15
+    },
+    {
+     "name": "boat",
+     "x": 13,
+     "y": 22,
+     "w": 124,
+     "cls": "bob",
+     "r": -28,
+     "tex": "res://art/scenery/boat.png",
+     "pad": 0.15
+    },
+    {
+     "name": "buoy",
+     "x": 91,
+     "y": 77,
+     "w": 42,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/scenery/buoy.png",
+     "pad": 0.15
+    },
+    {
+     "name": "wstone",
+     "x": 25,
+     "y": 58,
+     "w": 40,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/wstone.png",
+     "pad": 0.15
+    },
+    {
+     "name": "wstone",
+     "x": 76,
+     "y": 62,
+     "w": 34,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/wstone.png",
+     "pad": 0.15
+    },
+    {
+     "name": "wstone",
+     "x": 31,
+     "y": 9,
+     "w": 36,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/wstone.png",
+     "pad": 0.15
+    },
+    {
+     "name": "rings",
+     "x": 30,
+     "y": 90,
+     "w": 64,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/rings.png",
+     "pad": 0.15
+    },
+    {
+     "name": "rings",
+     "x": 70,
+     "y": 9,
+     "w": 52,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/rings.png",
+     "pad": 0.15
+    },
+    {
+     "name": "rings",
+     "x": 94,
+     "y": 30,
+     "w": 56,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/rings.png",
+     "pad": 0.15
+    },
+    {
+     "name": "rings",
+     "x": 6,
+     "y": 52,
+     "w": 48,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/rings.png",
+     "pad": 0.15
+    },
+    {
+     "name": "log",
+     "x": 58,
+     "y": 97,
+     "w": 104,
+     "cls": "bob",
+     "r": 10,
+     "tex": "res://art/scenery/log.png",
+     "pad": 0.15
+    }
+   ],
+   "fly": []
+  },
+  "zoo": {
+   "g": "#cfe89c",
+   "base": "grass",
+   "ground": "radial-gradient(ellipse at 22% 76%,#ecdfae 0 100px,transparent 102px),radial-gradient(ellipse at 80% 20%,#ecdfae 0 90px,transparent 92px),linear-gradient(160deg,#dcf0aa,#bfdd88)",
+   "grass": [
+    "#7fb851",
+    "#fff",
+    "#ffb3cf"
+   ],
+   "tufts": [
+    "#8fc45c",
+    "#aad877"
+   ],
+   "paths": [
+    {
+     "kind": "sand",
+     "d": "M-6 22 C 14 24 16 46 5 60 S 12 94 30 108"
+    },
+    {
+     "kind": "sand",
+     "d": "M106 56 C 90 62 88 80 96 92 S 86 104 82 110"
+    }
+   ],
+   "deco": [
+    {
+     "name": "palmtop",
+     "x": 3,
+     "y": 9,
+     "w": 128,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/palmtop.png",
+     "pad": 0.15
+    },
+    {
+     "name": "palmtop",
+     "x": 96,
+     "y": 8,
+     "w": 120,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/palmtop.png",
+     "pad": 0.15
+    },
+    {
+     "name": "palmtop",
+     "x": 98,
+     "y": 62,
+     "w": 120,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/palmtop.png",
+     "pad": 0.15
+    },
+    {
+     "name": "palmtop",
+     "x": 26,
+     "y": 97,
+     "w": 112,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/palmtop.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pen_ice",
+     "x": 13,
+     "y": 27,
+     "w": 212,
+     "cls": "",
+     "r": -4,
+     "tex": "res://art/scenery/pen_ice.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pen_bamboo",
+     "x": 87,
+     "y": 82,
+     "w": 212,
+     "cls": "",
+     "r": 5,
+     "tex": "res://art/scenery/pen_bamboo.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pen_savanna",
+     "x": 12,
+     "y": 74,
+     "w": 204,
+     "cls": "",
+     "r": 6,
+     "tex": "res://art/scenery/pen_savanna.png",
+     "pad": 0.15
+    },
+    {
+     "name": "pond_koi",
+     "x": 88,
+     "y": 36,
+     "w": 196,
+     "cls": "",
+     "r": 10,
+     "tex": "res://art/scenery/pond_koi.png",
+     "pad": 0.15
+    },
+    {
+     "name": "parasol_ff8f7a",
+     "x": 27,
+     "y": 50,
+     "w": 76,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/scenery/parasol_ff8f7a.png",
+     "pad": 0.15
+    },
+    {
+     "name": "popcorn",
+     "x": 29,
+     "y": 57,
+     "w": 34,
+     "cls": "",
+     "r": 12,
+     "tex": "res://art/scenery/popcorn.png",
+     "pad": 0.15
+    },
+    {
+     "name": "balloons",
+     "x": 72,
+     "y": 12,
+     "w": 76,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/balloons.png",
+     "pad": 0.15
+    },
+    {
+     "name": "balloons",
+     "x": 93,
+     "y": 58,
+     "w": 72,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/balloons.png",
+     "pad": 0.15
+    },
+    {
+     "name": "balloons",
+     "x": 6,
+     "y": 50,
+     "w": 70,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/balloons.png",
+     "pad": 0.15
+    },
+    {
+     "name": "turtle",
+     "x": 76,
+     "y": 56,
+     "w": 40,
+     "cls": "crawl slow",
+     "r": -170,
+     "tex": "res://art/scenery/turtle.png",
+     "pad": 0.15
+    },
+    {
+     "name": "rock",
+     "x": 74,
+     "y": 66,
+     "w": 40,
+     "cls": "",
+     "r": 180,
+     "tex": "res://art/scenery/rock.png",
+     "pad": 0.15
+    },
+    {
+     "name": "sign",
+     "x": 24,
+     "y": 41,
+     "w": 46,
+     "cls": "",
+     "r": -8,
+     "tex": "res://art/scenery/sign.png",
+     "pad": 0.15
+    },
+    {
+     "name": "sign",
+     "x": 76,
+     "y": 68,
+     "w": 44,
+     "cls": "",
+     "r": 172,
+     "tex": "res://art/scenery/sign.png",
+     "pad": 0.15
+    },
+    {
+     "name": "bench",
+     "x": 76,
+     "y": 22,
+     "w": 74,
+     "cls": "",
+     "r": 12,
+     "tex": "res://art/scenery/bench.png",
+     "pad": 0.15
+    },
+    {
+     "name": "bench",
+     "x": 24,
+     "y": 62,
+     "w": 70,
+     "cls": "",
+     "r": -80,
+     "tex": "res://art/scenery/bench.png",
+     "pad": 0.15
+    },
+    {
+     "name": "peanut",
+     "x": 28,
+     "y": 84,
+     "w": 24,
+     "cls": "",
+     "r": 30,
+     "tex": "res://art/scenery/peanut.png",
+     "pad": 0.15
+    },
+    {
+     "name": "peanut",
+     "x": 30,
+     "y": 88,
+     "w": 20,
+     "cls": "",
+     "r": -50,
+     "tex": "res://art/scenery/peanut.png",
+     "pad": 0.15
+    },
+    {
+     "name": "peanut",
+     "x": 74,
+     "y": 30,
+     "w": 22,
+     "cls": "",
+     "r": 70,
+     "tex": "res://art/scenery/peanut.png",
+     "pad": 0.15
+    },
+    {
+     "name": "ticket",
+     "x": 70,
+     "y": 96,
+     "w": 30,
+     "cls": "",
+     "r": -20,
+     "tex": "res://art/scenery/ticket.png",
+     "pad": 0.15
+    },
+    {
+     "name": "ticket",
+     "x": 22,
+     "y": 15,
+     "w": 28,
+     "cls": "",
+     "r": 15,
+     "tex": "res://art/scenery/ticket.png",
+     "pad": 0.15
+    },
+    {
+     "name": "ball",
+     "x": 64,
+     "y": 6,
+     "w": 42,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/scenery/ball.png",
+     "pad": 0.15
+    },
+    {
+     "name": "trail_b89a5e",
+     "x": 8,
+     "y": 58,
+     "w": 120,
+     "cls": "",
+     "r": 78,
+     "tex": "res://art/scenery/trail_b89a5e.png",
+     "pad": 0.15
+    },
+    {
+     "name": "trail_b89a5e",
+     "x": 93,
+     "y": 72,
+     "w": 110,
+     "cls": "",
+     "r": -110,
+     "tex": "res://art/scenery/trail_b89a5e.png",
+     "pad": 0.15
+    },
+    {
+     "name": "daisy_fff",
+     "x": 5,
+     "y": 40,
+     "w": 26,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/scenery/daisy_fff.png",
+     "pad": 0.15
+    },
+    {
+     "name": "daisy_ffc1d6",
+     "x": 94,
+     "y": 24,
+     "w": 28,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/scenery/daisy_ffc1d6.png",
+     "pad": 0.15
+    },
+    {
+     "name": "bush_ffb37a",
+     "x": 58,
+     "y": 3,
+     "w": 60,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/bush_ffb37a.png",
+     "pad": 0.15
+    },
+    {
+     "name": "bush_fff",
+     "x": 38,
+     "y": 4,
+     "w": 54,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/scenery/bush_fff.png",
+     "pad": 0.15
+    }
+   ],
+   "fly": []
+  }
+ }
+}
