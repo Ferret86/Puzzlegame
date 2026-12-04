@@ -9,6 +9,7 @@ const SAVE_PATH := "user://save.json"
 
 var store: Store = Store.OTHER
 var save_data := { "solved": [], "lvl": 0, "lang": "" }
+var read_only := false       # tests must not touch the player's save
 
 
 func _ready() -> void:
@@ -20,6 +21,10 @@ func _ready() -> void:
 		var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 		if d is Dictionary:
 			save_data.merge(d, true)
+	# JSON only knows floats: turn level numbers back into ints, each once
+	var solved := {}
+	for n in save_data.solved: solved[int(n)] = true
+	save_data.solved = solved.keys(); save_data.lvl = int(save_data.lvl)
 
 
 ## May the player enter this world? Steam: always. Phones: later decided by purchases.
@@ -28,6 +33,7 @@ func is_world_unlocked(_world_key: String) -> bool:
 
 
 func save() -> void:
+	if read_only: return
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(save_data))

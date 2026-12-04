@@ -7,244 +7,274 @@
    "paths": [],
    "deco": [
     {
-     "name": "sofa_ff9f8f",
-     "x": 14,
-     "y": 23,
-     "w": 210,
+     "name": "rug",
+     "x": 18,
+     "y": 45,
+     "w": 330,
      "cls": "",
-     "r": -4,
-     "tex": "res://art/scenery/sofa_ff9f8f.png",
-     "pad": 0.15
+     "r": 0,
+     "tex": "res://art/room/rug.webp",
+     "pad": 0
     },
     {
-     "name": "chair_8fc7e8",
-     "x": 88,
-     "y": 19,
-     "w": 112,
+     "name": "rug",
+     "x": 86,
+     "y": 80,
+     "w": 250,
      "cls": "",
-     "r": -24,
-     "tex": "res://art/scenery/chair_8fc7e8.png",
-     "pad": 0.15
+     "r": 0,
+     "tex": "res://art/room/rug.webp",
+     "pad": 0
+    },
+    {
+     "name": "bookshelf",
+     "x": 16,
+     "y": 5,
+     "w": 330,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/bookshelf.webp",
+     "pad": 0
+    },
+    {
+     "name": "bookshelf",
+     "x": 83,
+     "y": 5,
+     "w": 300,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/bookshelf.webp",
+     "pad": 0
+    },
+    {
+     "name": "sofa_left",
+     "x": 7,
+     "y": 45,
+     "w": 330,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/sofa_left.webp",
+     "pad": 0
     },
     {
      "name": "table",
-     "x": 14,
-     "y": 53,
-     "w": 104,
+     "x": 19,
+     "y": 45,
+     "w": 150,
      "cls": "",
      "r": 0,
-     "tex": "res://art/scenery/table.png",
-     "pad": 0.15
+     "tex": "res://art/room/table.webp",
+     "pad": 0
+    },
+    {
+     "name": "armchair",
+     "x": 87,
+     "y": 24,
+     "w": 210,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/armchair.webp",
+     "pad": 0
+    },
+    {
+     "name": "lamp",
+     "x": 4,
+     "y": 22,
+     "w": 120,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/lamp.webp",
+     "pad": 0
+    },
+    {
+     "name": "lamp",
+     "x": 96,
+     "y": 36,
+     "w": 110,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/lamp.webp",
+     "pad": 0
+    },
+    {
+     "name": "cattree",
+     "x": 7,
+     "y": 76,
+     "w": 170,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/cattree.webp",
+     "pad": 0
+    },
+    {
+     "name": "basket",
+     "x": 21,
+     "y": 70,
+     "w": 100,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/basket.webp",
+     "pad": 0
+    },
+    {
+     "name": "catbed",
+     "x": 17,
+     "y": 90,
+     "w": 150,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/catbed.webp",
+     "pad": 0
+    },
+    {
+     "name": "slippers",
+     "x": 13,
+     "y": 62,
+     "w": 60,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/slippers.webp",
+     "pad": 0
     },
     {
      "name": "tank",
-     "x": 88,
-     "y": 45,
-     "w": 178,
+     "x": 90,
+     "y": 49,
+     "w": 170,
      "cls": "",
      "r": 4,
      "tex": "res://art/scenery/tank.png",
      "pad": 0.15
     },
     {
-     "name": "shelf",
-     "x": 88,
-     "y": 95,
-     "w": 230,
-     "cls": "",
-     "r": -2,
-     "tex": "res://art/scenery/shelf.png",
-     "pad": 0.15
-    },
-    {
-     "name": "shelf",
-     "x": 40,
-     "y": 2,
-     "w": 220,
+     "name": "bowls",
+     "x": 80,
+     "y": 66,
+     "w": 140,
      "cls": "",
      "r": 0,
-     "tex": "res://art/scenery/shelf.png",
-     "pad": 0.15
+     "tex": "res://art/room/bowls.webp",
+     "pad": 0
+    },
+    {
+     "name": "catbed_coral",
+     "x": 88,
+     "y": 81,
+     "w": 150,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/catbed_coral.webp",
+     "pad": 0
+    },
+    {
+     "name": "pouf",
+     "x": 74,
+     "y": 91,
+     "w": 100,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/pouf.webp",
+     "pad": 0
+    },
+    {
+     "name": "ball",
+     "x": 70,
+     "y": 78,
+     "w": 48,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/room/ball.webp",
+     "pad": 0
+    },
+    {
+     "name": "bone",
+     "x": 76,
+     "y": 55,
+     "w": 60,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/bone.webp",
+     "pad": 0
+    },
+    {
+     "name": "mouse",
+     "x": 26,
+     "y": 27,
+     "w": 50,
+     "cls": "",
+     "r": 0,
+     "tex": "res://art/room/mouse.webp",
+     "pad": 0
+    },
+    {
+     "name": "ball",
+     "x": 27,
+     "y": 84,
+     "w": 40,
+     "cls": "bob",
+     "r": 0,
+     "tex": "res://art/room/ball.webp",
+     "pad": 0
     },
     {
      "name": "plant",
      "x": 3,
      "y": 6,
-     "w": 100,
+     "w": 150,
      "cls": "sway",
      "r": 0,
-     "tex": "res://art/scenery/plant.png",
-     "pad": 0.15
+     "tex": "res://art/room/plant.webp",
+     "pad": 0
+    },
+    {
+     "name": "plant2",
+     "x": 97,
+     "y": 7,
+     "w": 120,
+     "cls": "sway",
+     "r": 0,
+     "tex": "res://art/room/plant2.webp",
+     "pad": 0
     },
     {
      "name": "plant",
      "x": 97,
-     "y": 5,
-     "w": 92,
+     "y": 95,
+     "w": 150,
      "cls": "sway",
      "r": 0,
-     "tex": "res://art/scenery/plant.png",
-     "pad": 0.15
+     "tex": "res://art/room/plant.webp",
+     "pad": 0
     },
     {
-     "name": "plant",
-     "x": 98,
-     "y": 70,
-     "w": 96,
-     "cls": "sway",
-     "r": 0,
-     "tex": "res://art/scenery/plant.png",
-     "pad": 0.15
-    },
-    {
-     "name": "plant",
+     "name": "plant2",
      "x": 3,
-     "y": 93,
-     "w": 92,
+     "y": 96,
+     "w": 120,
      "cls": "sway",
      "r": 0,
-     "tex": "res://art/scenery/plant.png",
-     "pad": 0.15
+     "tex": "res://art/room/plant2.webp",
+     "pad": 0
     },
     {
-     "name": "catbed_c9b6ff",
-     "x": 13,
-     "y": 78,
-     "w": 112,
-     "cls": "",
+     "name": "plant2",
+     "x": 30,
+     "y": 4,
+     "w": 90,
+     "cls": "sway",
      "r": 0,
-     "tex": "res://art/scenery/catbed_c9b6ff.png",
-     "pad": 0.15
+     "tex": "res://art/room/plant2.webp",
+     "pad": 0
     },
     {
-     "name": "scratch",
-     "x": 27,
-     "y": 93,
-     "w": 72,
-     "cls": "",
+     "name": "plant",
+     "x": 69,
+     "y": 4,
+     "w": 110,
+     "cls": "sway",
      "r": 0,
-     "tex": "res://art/scenery/scratch.png",
-     "pad": 0.15
-    },
-    {
-     "name": "bowl_7cc8f2",
-     "x": 78,
-     "y": 68,
-     "w": 50,
-     "cls": "",
-     "r": 0,
-     "tex": "res://art/scenery/bowl_7cc8f2.png",
-     "pad": 0.15
-    },
-    {
-     "name": "wbowl",
-     "x": 84,
-     "y": 72,
-     "w": 50,
-     "cls": "",
-     "r": 0,
-     "tex": "res://art/scenery/wbowl.png",
-     "pad": 0.15
-    },
-    {
-     "name": "yarn_ff9fc0",
-     "x": 22,
-     "y": 66,
-     "w": 50,
-     "cls": "",
-     "r": 20,
-     "tex": "res://art/scenery/yarn_ff9fc0.png",
-     "pad": 0.15
-    },
-    {
-     "name": "bone",
-     "x": 75,
-     "y": 56,
-     "w": 44,
-     "cls": "",
-     "r": 32,
-     "tex": "res://art/scenery/bone.png",
-     "pad": 0.15
-    },
-    {
-     "name": "ball",
-     "x": 70,
-     "y": 93,
-     "w": 44,
-     "cls": "bob",
-     "r": 0,
-     "tex": "res://art/scenery/ball.png",
-     "pad": 0.15
-    },
-    {
-     "name": "mouse",
-     "x": 24,
-     "y": 40,
-     "w": 36,
-     "cls": "crawl",
-     "r": -30,
-     "tex": "res://art/scenery/mouse.png",
-     "pad": 0.15
-    },
-    {
-     "name": "robot",
-     "x": 66,
-     "y": 13,
-     "w": 62,
-     "cls": "crawl slow",
-     "r": 170,
-     "tex": "res://art/scenery/robot.png",
-     "pad": 0.15
-    },
-    {
-     "name": "slippers",
-     "x": 7,
-     "y": 38,
-     "w": 54,
-     "cls": "",
-     "r": 15,
-     "tex": "res://art/scenery/slippers.png",
-     "pad": 0.15
-    },
-    {
-     "name": "trail_b89a6e",
-     "x": 22,
-     "y": 13,
-     "w": 140,
-     "cls": "",
-     "r": 22,
-     "tex": "res://art/scenery/trail_b89a6e.png",
-     "pad": 0.15
-    },
-    {
-     "name": "trail_b89a6e",
-     "x": 80,
-     "y": 84,
-     "w": 130,
-     "cls": "",
-     "r": -160,
-     "tex": "res://art/scenery/trail_b89a6e.png",
-     "pad": 0.15
-    },
-    {
-     "name": "catbed_ffb3a3",
-     "x": 92,
-     "y": 58,
-     "w": 84,
-     "cls": "",
-     "r": 0,
-     "tex": "res://art/scenery/catbed_ffb3a3.png",
-     "pad": 0.15
-    },
-    {
-     "name": "yarn_7cc8f2",
-     "x": 8,
-     "y": 64,
-     "w": 36,
-     "cls": "",
-     "r": 200,
-     "tex": "res://art/scenery/yarn_7cc8f2.png",
-     "pad": 0.15
+     "tex": "res://art/room/plant.webp",
+     "pad": 0
     }
    ],
    "fly": []

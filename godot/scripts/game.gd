@@ -34,6 +34,8 @@ var hint: Label
 var chips: Array = []
 var chips_bottom := 0.0
 var win_ov: Control
+var menu: Control
+var title_label: Label
 var lvl_ov: Control
 
 
@@ -50,6 +52,7 @@ func _ready() -> void:
 	th.default_font = Data.font; th.default_font_size = 15
 	th.set_color("font_color", "Label", INK)
 	ui.theme = th
+	_on_resize()
 	_build_header()
 	hint = Label.new()
 	hint.add_theme_font_size_override("font_size", 14); hint.add_theme_color_override("font_color", Color("#3f7339"))
@@ -58,14 +61,20 @@ func _ready() -> void:
 	hint.add_theme_constant_override("line_spacing", -4)
 	ui.add_child(hint)
 	get_viewport().size_changed.connect(_on_resize)
-	_on_resize()
 	var args := {}
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=")
 		args[kv[0]] = kv[1] if kv.size() > 1 else "1"
 	if args.has("selftest"):
 		_selftest(); return
-	load_level(int(args.get("level", Platform.save_data.lvl)) % Data.levels.size())
+	if not args.has("level"):
+		show_menu()
+		if args.has("shot"):
+			await get_tree().create_timer(1.5).timeout
+			get_viewport().get_texture().get_image().save_png(args.shot)
+			get_tree().quit()
+		return
+	load_level(int(args.level) % Data.levels.size())
 	if args.has("solve"): solve()
 	if args.has("playtest"):   # drags the first animal to its home, taps it, drags it back out
 		var p := pieces[0]
@@ -84,6 +93,10 @@ func _ready() -> void:
 		get_tree().quit()
 
 
+func _narrow() -> bool:
+	return get_window().size.x / get_window().content_scale_factor <= 600
+
+
 func _on_resize() -> void:
 	var win := get_window()
 	var s := 1.0
@@ -91,8 +104,8 @@ func _on_resize() -> void:
 		s = clampf(DisplayServer.screen_get_dpi() / 160.0, 1.0, 4.0)
 	if win.content_scale_size != win.size or win.content_scale_factor != s:
 		win.content_scale_size = win.size; win.content_scale_factor = s
-	if L.size():
-		layout()
+	if menu: show_menu()
+	elif L.size(): layout()
 
 
 # ---------------------------------------------------------------- level
@@ -100,6 +113,8 @@ func _on_resize() -> void:
 func load_level(n: int) -> void:
 	vp = get_viewport_rect().size; colw = minf(vp.x, 560.0)
 	lvl = n; L = Data.levels[n]; won = false; moves = 0; drag = null; ghost = null
+	if menu: menu.queue_free(); menu = null
+	for node in [board, piece_layer, over, header, hint]: node.visible = true
 	Platform.save_data.lvl = n; Platform.save()
 	rows = L.grid.size(); cols = L.grid[0].length()
 	if win_ov: win_ov.queue_free(); win_ov = null
@@ -196,6 +211,7 @@ func solve() -> void:
 
 
 func _selftest() -> void:
+	Platform.read_only = true
 	var bad := 0
 	for i in Data.levels.size():
 		load_level(i)
@@ -280,6 +296,7 @@ func _place_pieces() -> void:
 # ---------------------------------------------------------------- input
 
 func _unhandled_input(e: InputEvent) -> void:
+	if menu: return
 	if e is InputEventScreenTouch: touch = true
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		if e.pressed: _down(e.position)
@@ -393,13 +410,13 @@ func _draw_board() -> void:
 		for x in cols:
 			var r := Rect2(board_pos + Vector2(x, y) * cell, Vector2(cell, cell))
 			if is_hole(x, y):
-				board.draw_texture_rect(load("res://art/tiles/bush.png"), r, false); continue
+				board.draw_texture_rect(Data.tex("res://art/tiles/bush.png"), r, false); continue
 			board.draw_rect(r, Color(T.c if x % 2 and y % 2 else (T.b if (x + y) % 2 else T.a)))
 			board.draw_circle(r.get_center(), cell * .03, Color(T.dot, .28), true, -1, true)
 			var t := tile_at(Vector2i(x, y))
 			if Data.tile_bg.has(t):
 				_rr(board, r.grow(-cell * .06), Color(Data.tile_bg[t]), cell * .24, maxf(2, cell * .03), Color(Data.tile_edge[t]))
-				board.draw_texture_rect(load("res://art/tiles/%s.png" % t), r, false)
+				board.draw_texture_rect(Data.tex("res://art/tiles/%s.png" % t), r, false)
 	for i in range(1, cols): board.draw_line(board_pos + Vector2(i * cell, 0), board_pos + Vector2(i * cell, size.y), Color(1, 1, 1, .75), 2)
 	for i in range(1, rows): board.draw_line(board_pos + Vector2(0, i * cell), board_pos + Vector2(size.x, i * cell), Color(1, 1, 1, .75), 2)
 	if ghost != null and drag:
@@ -419,7 +436,7 @@ func _draw_over() -> void:
 		if not Data.tile_bg.has(t): continue
 		var r := Rect2(board_pos + (Vector2(c) + Vector2(.72, .03)) * cell, Vector2(cell, cell) * .26)
 		over.draw_circle(r.get_center(), r.size.x / 2, Color(1, 1, 1, .87))
-		over.draw_texture_rect(load("res://art/tiles/%s.png" % t), r, false)
+		over.draw_texture_rect(Data.tex("res://art/tiles/%s.png" % t), r, false)
 
 
 # ---------------------------------------------------------------- interface
@@ -460,15 +477,18 @@ func _build_header() -> void:
 	header = PanelContainer.new()
 	header.add_theme_stylebox_override("panel", _sb(Color("#fff8ecdb"), 30, 8, 5, Color(0, 0, 0, .12)))
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	row.add_theme_constant_override("separation", 8 if not _narrow() else 5)
 	header.add_child(row); ui.add_child(header)
-	row.add_child(_picture(Data.icon("bunny"), 48))
+	var small := _narrow()
+	row.add_child(_picture(Data.icon("bunny"), 38 if small else 48))
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL; col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", -8)
-	col.add_child(_label(Data.t("title"), 21, Color("#3d7a3a")))
+	title_label = _label(Data.t("title"), 17 if small else 21, Color("#3d7a3a"))
+	col.add_child(title_label)
 	lvl_label = _label("", 13, Color("#5a8f4f"))
 	col.add_child(lvl_label); row.add_child(col)
+	row.add_child(_round_button(_icon_home, show_menu))
 	row.add_child(_round_button(_icon_restart, func(): load_level(lvl)))
 	row.add_child(_round_button(_icon_grid, _show_levels))
 
@@ -477,7 +497,9 @@ func _round_button(icon: Callable, action: Callable) -> Button:
 	var b := _button("")
 	for st in ["normal", "hover", "pressed"]:
 		b.add_theme_stylebox_override(st, _sb(CREAM if st != "pressed" else CREAM.darkened(.06), 23, 0, 0, Color(0, 0, 0, .12)))
-	b.custom_minimum_size = Vector2(46, 46); b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.clip_text = true
+	var d := 46 if not _narrow() else 38
+	b.custom_minimum_size = Vector2(d, d); b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.draw.connect(icon.bind(b)); b.pressed.connect(action)
 	return b
 
@@ -487,6 +509,13 @@ func _icon_restart(b: Button) -> void:
 	b.draw_arc(c, 9, deg_to_rad(-60), deg_to_rad(230), 24, col, 3, true)
 	var tip := c + Vector2.from_angle(deg_to_rad(-60)) * 9
 	b.draw_colored_polygon(PackedVector2Array([tip + Vector2(-7, -3), tip + Vector2(3, -6), tip + Vector2(1, 5)]), col)
+
+
+func _icon_home(b: Button) -> void:
+	var c := b.size / 2; var col := Color("#7a5a48")
+	b.draw_colored_polygon(PackedVector2Array([c + Vector2(-12, -1), c + Vector2(0, -12), c + Vector2(12, -1)]), col)
+	_rr(b, Rect2(c + Vector2(-8, -2), Vector2(16, 12)), col, 3)
+	_rr(b, Rect2(c + Vector2(-2.5, 3), Vector2(5, 7)), CREAM, 2)
 
 
 func _icon_grid(b: Button) -> void:
@@ -513,7 +542,7 @@ func _build_chips(m: Dictionary) -> void:
 		chip.add_child(row)
 		row.add_child(_picture(Data.icon(p.sp, "grumpy" if bad else "awake"), 30))
 		row.add_child(_label(Data.t("wish_" + p.sp), 13))
-		if Data.tile_bg.has(w.v): row.add_child(_picture(load("res://art/tiles/%s.png" % w.v), 20))
+		if Data.tile_bg.has(w.v): row.add_child(_picture(Data.tex("res://art/tiles/%s.png" % w.v), 20))
 		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui.add_child(chip); chips.append(chip)
 	_place_chips()
@@ -552,6 +581,91 @@ func _overlay() -> VBoxContainer:
 	for c in [ov, dim, center]: c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	box.set_meta("ov", ov)
 	return box
+
+
+# ---------------------------------------------------------------- main menu
+
+func show_menu() -> void:
+	if menu: menu.queue_free()
+	if lvl_ov: lvl_ov.queue_free(); lvl_ov = null
+	if win_ov: win_ov.queue_free(); win_ov = null
+	for c in chips: c.queue_free()
+	chips.clear()
+	for node in [board, piece_layer, over, header, hint]: node.visible = false
+	vp = get_viewport_rect().size; colw = minf(vp.x, 560.0)
+	scenery.call("build", "pets", vp)
+	menu = Control.new()
+	ui.add_child(menu); ui.move_child(menu, 0)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center := CenterContainer.new()
+	menu.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var card := PanelContainer.new()
+	var sb := _sb(Color("#fff8ecf2"), 44, 34 if vp.x > 600 else 16, 26, Color(.3, .18, .06, .22))
+	sb.set_border_width_all(6); sb.border_color = Color("#9fd8cf"); sb.shadow_size = 10; sb.shadow_offset = Vector2(0, 8)
+	card.add_theme_stylebox_override("panel", sb)
+	center.add_child(card)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	card.add_child(box)
+	# sleepy friends on top
+	var pets := HBoxContainer.new()
+	pets.alignment = BoxContainer.ALIGNMENT_CENTER; pets.add_theme_constant_override("separation", -6)
+	var px := minf(86, (vp.x - 110) / 5)
+	var friends := ["cat", "fox", "bunny", "duck", "panda"]
+	for i in friends.size():
+		var pic := _picture(Data.icon(friends[i], "happy" if i % 2 else "awake"), px)
+		pets.add_child(pic)
+		pic.pivot_offset = Vector2(px, px) / 2
+		var tw := pic.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+		tw.tween_property(pic, "scale", Vector2(1.06, .96), .9 + i * .13).set_delay(i * .1)
+		tw.tween_property(pic, "scale", Vector2.ONE, .9 + i * .13)
+	box.add_child(pets)
+	var title := _label(Data.t("title"), int(minf(54, (vp.x - 100) / 7.4)), Color("#3d7a3a"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_constant_override("outline_size", 12); title.add_theme_color_override("font_outline_color", Color.WHITE)
+	title.add_theme_color_override("font_shadow_color", Color(.24, .48, .23, .25)); title.add_theme_constant_override("shadow_offset_y", 5); title.add_theme_constant_override("shadow_outline_size", 12)
+	box.add_child(title)
+	var tag := _label(Data.t("tagline"), 15, Color("#7a5a48"))
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(tag)
+	box.add_child(Control.new())
+	var solved: int = Platform.save_data.solved.size()
+	var started: bool = solved > 0 or int(Platform.save_data.lvl) > 0
+	var play := _menu_button(Data.t("cont" if started else "play"), Color("#ff8f7a"), Color("#d96d5a"), Color.WHITE, 24)
+	play.pressed.connect(func(): load_level(int(Platform.save_data.lvl) % Data.levels.size()))
+	box.add_child(play)
+	var lv := _menu_button(Data.t("levels"), Color("#9fd8cf"), Color("#6fb6a8"), Color("#2f5f57"), 19)
+	lv.pressed.connect(_show_levels)
+	box.add_child(lv)
+	var lg := _menu_button(Data.t("language"), Color.WHITE, Color("#e2c49c"), INK, 16)
+	lg.pressed.connect(func():
+		var all := Data.strings.keys()
+		Data.lang = all[(all.find(Data.lang) + 1) % all.size()]
+		Platform.save_data.lang = Data.lang; Platform.save()
+		title_label.text = Data.t("title")
+		show_menu())
+	box.add_child(lg)
+	if not OS.has_feature("mobile") and not OS.has_feature("web"):
+		var q := _menu_button(Data.t("quit"), Color.WHITE, Color("#e2c49c"), INK, 16)
+		q.pressed.connect(func(): get_tree().quit())
+		box.add_child(q)
+	var prog := _label(Data.t("progress", { "n": solved, "total": Data.levels.size() }), 13, Color("#a08670"))
+	prog.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(prog)
+
+
+func _menu_button(text: String, bg: Color, shadow: Color, fg: Color, size: int) -> Button:
+	var b := _button(text, bg, shadow)
+	for st in ["normal", "hover", "pressed"]:
+		var sb := _sb(bg.lightened(.08) if st == "hover" else (bg.darkened(.06) if st == "pressed" else bg), 22, 26, 8 if size > 20 else 5, shadow)
+		sb.shadow_offset = Vector2(0, 5 if st != "pressed" else 2)
+		b.add_theme_stylebox_override(st, sb)
+	for c in ["font_color", "font_hover_color", "font_pressed_color"]: b.add_theme_color_override(c, fg)
+	b.add_theme_font_size_override("font_size", size)
+	b.custom_minimum_size.x = minf(280, vp.x - 150)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	return b
 
 
 func _show_win() -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcimgta3773wx"
-path="res://.godot/imported/planks.png-2d1e7b84059edc05bebfe1c31c6db75a.ctex"
+uid="uid://br3r2mmjme167"
+path="res://.godot/imported/lamp.webp-58d19052c1741e5659d0f67056523f12.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/ground/planks.png"
-dest_files=["res://.godot/imported/planks.png-2d1e7b84059edc05bebfe1c31c6db75a.ctex"]
+source_file="res://art/room/lamp.webp"
+dest_files=["res://.godot/imported/lamp.webp-58d19052c1741e5659d0f67056523f12.ctex"]
 
 [params]
 

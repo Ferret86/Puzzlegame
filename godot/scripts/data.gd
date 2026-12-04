@@ -13,6 +13,7 @@ var lang := "en"
 var font: Font
 var _icons := {}
 var _bodies := {}
+var _tex := {}
 
 
 func _ready() -> void:
@@ -112,8 +113,15 @@ func _dist(cells: Array) -> Array:
 	return dist
 
 
+## Loads a texture and keeps it. Textures used only inside a draw call would otherwise be freed before they reach the screen.
+func tex(path: String) -> Texture2D:
+	if not _tex.has(path):
+		_tex[path] = load(path)
+	return _tex[path]
+
+
 func part(sp: String, what: String) -> Texture2D:
-	return load("res://art/animals/%s_%s.png" % [sp, what])
+	return tex("res://art/animals/%s_%s.png" % [sp, what])
 
 
 ## A one-cell animal as a single picture, for buttons and lists. 150x150 units, the cell sits in the middle.

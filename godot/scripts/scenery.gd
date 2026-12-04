@@ -15,9 +15,11 @@ func build(key: String, size: Vector2) -> void:
 		n.free()
 	_scroll.clear()
 	var S: Dictionary = Data.scenes[key]
+	var k := clampf(minf(size.x, size.y * 1.5) / 1150.0, .7, 1.6)   # bigger screens get bigger furniture
 	match S.base:
 		"floor":
-			_tiled("res://art/ground/planks.png", .5, 1.0)
+			_tiled("res://art/room/floor.webp", .5 * k, 1.0)
+			_room()
 		"water":
 			_gradient(["#2a9be0", "#44b6ea", "#78d8f0", "#b4f0ee"], true)
 			_tiled("res://art/water/caustics_a.webp", .94, .5, Vector2(-16, -16))
@@ -33,10 +35,31 @@ func build(key: String, size: Vector2) -> void:
 		var s := Sprite2D.new()
 		s.texture = load(d.tex)
 		s.position = Vector2(d.x, d.y) / 100.0 * size
-		s.scale = Vector2.ONE * (d.w * (1 + 2 * d.pad) / s.texture.get_width())
+		s.scale = Vector2.ONE * (d.w * k * (1 + 2 * d.pad) / s.texture.get_width())
 		s.rotation_degrees = d.r
 		add_child(s)
 		_animate(s, d.cls, i)
+
+
+## Walls around the floor and sunlight falling in through two windows.
+func _room() -> void:
+	var n := Node2D.new()
+	add_child(n)
+	n.draw.connect(func() -> void:
+		var w := 16.0
+		for i in 5:   # soft shadow along the walls
+			n.draw_rect(Rect2(Vector2.ZERO, _size).grow(-w - i * 5), Color(.35, .2, .08, .05), false, 10)
+		n.draw_rect(Rect2(Vector2.ZERO, _size).grow(-w / 2), Color("#fff6e6"), false, w)
+		n.draw_rect(Rect2(Vector2.ZERO, _size).grow(-w - 2), Color("#d9a877"), false, 4))
+	for i in 2:
+		var light := Polygon2D.new()
+		var x := _size.x * (.16 + i * .5); var h := _size.y * .62; var ww := _size.x * .13
+		light.polygon = PackedVector2Array([Vector2(x, 16), Vector2(x + ww, 16), Vector2(x + ww + h * .45, h), Vector2(x + h * .45, h)])
+		light.color = Color(1, .97, .8, .16)
+		add_child(light)
+		var tw := light.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+		tw.tween_property(light, "color:a", .09, 3.0 + i)
+		tw.tween_property(light, "color:a", .16, 3.0 + i)
 
 
 func _animate(s: Sprite2D, cls: String, i: int) -> void:

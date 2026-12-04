@@ -49,7 +49,14 @@
   "wish_penguin": "No sun!",
   "wish_lion": "Head in the sun",
   "wish_elephant": "Head in the puddle",
-  "wish_monkey": "Next to the panda"
+  "wish_monkey": "Next to the panda",
+  "play": "Play",
+  "cont": "Continue",
+  "quit": "Quit",
+  "language": "Language: English",
+  "progress": "{n} of {total} levels solved",
+  "tagline": "A cosy puzzle about sleepy animals",
+  "menu": "Main menu"
  },
  "de": {
   "title": "Kuschelwiese",
@@ -101,6 +108,13 @@
   "wish_penguin": "Keine Sonne!",
   "wish_lion": "Kopf in die Sonne",
   "wish_elephant": "Kopf in die Pfütze",
-  "wish_monkey": "Neben den Panda"
+  "wish_monkey": "Neben den Panda",
+  "play": "Spielen",
+  "cont": "Weiterspielen",
+  "quit": "Beenden",
+  "language": "Sprache: Deutsch",
+  "progress": "{n} von {total} Leveln geschafft",
+  "tagline": "Ein kuscheliges Puzzle mit müden Tieren",
+  "menu": "Hauptmenü"
  }
 }

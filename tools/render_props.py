@@ -286,11 +286,162 @@ def mix_hex(a, b, t):
     a, b = a.lstrip('#'), b.lstrip('#')
     return '#' + ''.join('%02x' % round(int(a[i:i+2], 16) * (1 - t) + int(b[i:i+2], 16) * t) for i in (0, 2, 4))
 
+
+# ---------- room (pets world) ----------
+def box(loc, size, m, bev=0.08, rz=0.0):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.object; o.scale = size
+    bpy.ops.object.transform_apply(scale=True)
+    o.rotation_euler = (0, 0, rz)
+    b = o.modifiers.new('b', 'BEVEL'); b.width = bev; b.segments = 4
+    o.modifiers.new('n', 'WEIGHTED_NORMAL')
+    return finish(o, m)
+
+def sofa(col='#ff9f8f', seats=2):
+    w = 1.5 * seats + 0.7; dark = mat(mix_hex(col, '#7a3a30', .3), .9); main = mat(col, .9); lite = mat(mix_hex(col, '#ffffff', .3), .95)
+    box((0, 0, .3), (w, 1.5, .6), dark, .12)
+    box((0, .6, .62), (w, .42, 1.2), main, .18)
+    for sx in (-1, 1): box((sx * (w / 2 - .2), -.05, .5), (.44, 1.5, 1.0), main, .2)
+    for i in range(seats): box(((i - (seats - 1) / 2) * 1.5, -.18, .7), (1.38, 1.05, .32), lite, .15)
+    pil = [('#ffd34a', -.85, .2, .45), ('#fffaf0', .9, .15, -.35)] if seats > 1 else [('#ffd34a', .1, .15, .3)]
+    for c, x, y, r in pil: box((x, y, 1.0), (.62, .62, .24), mat(c, .95), .11, r).rotation_euler[0] = .3
+    return w + 1.3
+
+def coffee_table():
+    cyl((0, 0, .25), .92, .5, mat('#b9824f', .5)); cyl((0, 0, .54), 1.02, .09, mat('#e6b47c', .4), verts=48)
+    cyl((-.4, .32, .74), .2, .3, mat('#ffffff', .3)); cyl((-.4, .32, .885), .15, .02, mat('#7a4a2a', .3)); torus((-.17, .32, .74), .1, .03, mat('#ffffff', .3), rot=(math.pi / 2, 0, 0))
+    cyl((.38, -.3, .61), .38, .04, mat('#fff6e6', .3))
+    for (x, y) in [(.28, -.22), (.5, -.3), (.36, -.44)]:
+        sphere((x, y, .66), .12, mat('#dba25c', .8), (1, 1, .4))
+        for (a, b) in [(.04, .03), (-.05, .01), (.0, -.05)]: sphere((x + a, y + b, .7), .025, mat('#6b3f22', .6))
+    box((.3, .48, .62), (.52, .38, .07), mat('#7cc8f2', .6), .02, .4); box((.3, .48, .68), (.44, .32, .05), mat('#ffb3cf', .6), .02, .15)
+    cyl((-.3, -.45, .68), .13, .2, mat('#c9b6ff', .4))
+    for i in range(5):
+        a = i * 2 * math.pi / 5; sphere((-.3 + math.cos(a) * .1, -.45 + math.sin(a) * .1, .86), .075, mat('#ff9fc4', .6))
+    sphere((-.3, -.45, .9), .05, mat('#ffd34a', .6))
+    return 2.9
+
+def potplant(kind=0):
+    if kind == 0:
+        cyl((0, 0, .35), .5, .7, mat('#e58a5c', .7), r2=.6); cyl((0, 0, .69), .52, .04, mat('#6b4a33', .9))
+        rnd = random.Random(3)
+        for tier, (n, L, tilt, z) in enumerate([(7, 1.0, -.25, .95), (6, .75, -.55, 1.25), (4, .5, -.9, 1.5)]):
+            for i in range(n):
+                a = i * 2 * math.pi / n + tier * .5 + rnd.uniform(-.15, .15)
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1, location=(math.cos(a) * L * .55, math.sin(a) * L * .55, z))
+                o = bpy.context.object; o.scale = (L * .62, L * .3, .04); o.rotation_euler = (0, tilt, a)
+                finish(o, mat(['#4fae5a', '#3f9a4c', '#6cc46a'][(i + tier) % 3], .45, .5))
+        return 2.9
+    cyl((0, 0, .3), .48, .6, mat('#fffaf0', .5), r2=.55)
+    rnd = random.Random(8)
+    for i in range(11):
+        a = rnd.uniform(0, 6.28); d = rnd.uniform(0, .5)
+        sphere((math.cos(a) * d, math.sin(a) * d, .8 + rnd.uniform(0, .5)), rnd.uniform(.26, .4), mat(['#6cc46a', '#4fae5a', '#8fd67f'][i % 3], .6, .3, .1))
+    for (x, y) in [(.3, .2), (-.35, -.1), (.05, -.4)]: sphere((x, y, 1.42), .09, mat('#ffb3cf', .6))
+    return 2.3
+
+def bookshelf():
+    box((0, 0, .8), (3.8, .8, 1.6), mat('#b9824f', .5), .06); box((0, 0, 1.63), (3.92, .92, .08), mat('#e6b47c', .45), .03)
+    cols = ['#ff8f7a', '#ffd34a', '#7cc8f2', '#9be07f', '#c9b6ff', '#ffb3cf', '#fff3e0', '#6fb6a8']; rnd = random.Random(2); x = -1.75; i = 0
+    while x < -.35:
+        w = rnd.uniform(.11, .2); box((x + w / 2, rnd.uniform(-.04, .04), 1.95), (w, rnd.uniform(.5, .62), .56), mat(cols[i % len(cols)], .7), .02); x += w + .015; i += 1
+    cyl((.15, 0, 1.85), .26, .36, mat('#fffaf0', .5), r2=.3)
+    for k in range(7):
+        a = k * 2 * math.pi / 7; sphere((.15 + math.cos(a) * .2, math.sin(a) * .2, 2.12), .17, mat('#6cc46a' if k % 2 else '#4fae5a', .6))
+    for k, (c, r) in enumerate([('#7cc8f2', .2), ('#ffd34a', -.15), ('#ff8f7a', .05)]): box((.95, 0, 1.71 + k * .09), (.6 - k * .06, .44, .08), mat(c, .7), .02, r)
+    cyl((1.55, 0, 1.72), .16, .1, mat('#8a6a50', .5)); cyl((1.55, 0, 2.05), .3, .4, mat('#fff0c2', .6), r2=.16); cyl((1.55, 0, 2.26), .15, .02, mat('#ffe58a', .3))
+    return 4.7
+
+def floorlamp():
+    cyl((0, 0, .04), .36, .08, mat('#8a6a50', .4)); cyl((0, 0, .9), .04, 1.8, mat('#8a6a50', .4), verts=12)
+    cyl((0, 0, 1.9), .62, .6, mat('#fff0c2', .6), r2=.36); cyl((0, 0, 2.21), .34, .02, mat('#ffe58a', .3))
+    return 2.3
+
+def cattree():
+    box((0, 0, .08), (1.7, 1.7, .16), mat('#ecd9b8', .95), .06)
+    cyl((-.3, .3, .9), .17, 1.6, mat('#d9b98a', .9), verts=20); cyl((.42, -.42, .5), .15, .8, mat('#d9b98a', .9), verts=20)
+    cyl((.42, -.42, .95), .52, .14, mat('#9fd8cf', .95)); cyl((-.3, .3, 1.75), .7, .16, mat('#c9b6ff', .95)); torus((-.3, .3, 1.84), .58, .1, mat('#b39cf0', .95))
+    sphere((.75, .55, .32), .17, mat('#ff8f7a', .6))
+    return 2.9
+
+def catbed(col='#c9b6ff'):
+    torus((0, 0, .3), .72, .3, mat(col, .95)); cyl((0, 0, .2), .7, .3, mat(mix_hex(col, '#ffffff', .45), .95))
+    box((.12, -.08, .4), (.55, .5, .12), mat('#fffaf0', .95), .06, .5)
+    return 2.5
+
+def pouf(col='#ffc94d'):
+    sphere((0, 0, .38), .7, mat(col, .95), (1, 1, .58), sub=4); sphere((0, 0, .78), .1, mat(mix_hex(col, '#7a4a2a', .3), .8), (1, 1, .5))
+    for i in range(8): cyl((math.cos(i * math.pi / 4) * .36, math.sin(i * math.pi / 4) * .36, .7), .012, .72, mat(mix_hex(col, '#7a4a2a', .2)), rot=(0, 1.15, i * math.pi / 4), verts=8)
+    return 2.0
+
+def basket():
+    cyl((0, 0, .26), .6, .52, mat('#d9a86a', .8), r2=.68); torus((0, 0, .52), .66, .07, mat('#c08f52', .8)); cyl((0, 0, .46), .58, .04, mat('#8a6238', .9))
+    for (c, x, y, r) in [('#ff9fc4', -.2, .15, .3), ('#7cc8f2', .25, .1, .27), ('#ffd34a', .02, -.25, .26), ('#9be07f', .1, .2, .2)]:
+        sphere((x, y, .62), r, mat(c, .9)); torus((x, y, .62), r * .96, r * .13, mat(mix_hex(c, '#ffffff', .3), .9), rot=(1.0, .5, x * 5))
+    return 2.1
+
+def bowls():
+    box((0, 0, .03), (2.0, 1.1, .06), mat('#9fd8cf', .9), .03)
+    for sx, c, fill in [(-1, '#ff9f8f', '#8a5a36'), (1, '#7cc8f2', '#bfe9ff')]:
+        cyl((sx * .48, 0, .14), .38, .2, mat(c, .4), r2=.32); torus((sx * .48, 0, .24), .33, .05, mat(c, .4)); cyl((sx * .48, 0, .26), .3, .02, mat(fill, .35 if sx > 0 else .9))
+        if sx < 0:
+            rnd = random.Random(5)
+            for i in range(9): sphere((sx * .48 + rnd.uniform(-.2, .2), rnd.uniform(-.2, .2), .29), .06, mat('#a06a3c', .8))
+    return 2.5
+
+def toy(kind):
+    if kind == 'ball':
+        sphere((0, 0, .35), .35, mat('#ff8f7a', .4), sub=4); torus((0, 0, .35), .345, .05, mat('#fffaf0', .4), rot=(.6, .3, 0)); return 1.3
+    if kind == 'bone':
+        cyl((0, 0, .12), .09, .7, mat('#fffaf0', .5), rot=(0, math.pi / 2, .5), verts=16)
+        for sx in (-1, 1):
+            for sy in (-1, 1): sphere((sx * .34 * math.cos(.5) - sy * .09 * math.sin(.5), sx * .34 * math.sin(.5) + sy * .09 * math.cos(.5), .13), .13, mat('#fffaf0', .5))
+        return 1.5
+    if kind == 'mouse':
+        sphere((0, 0, .16), .3, mat('#b9b4cc', .8), (.7, 1.15, .55)); sphere((0, -.36, .14), .06, mat('#ff9fc4', .6))
+        for sx in (-1, 1): sphere((sx * .16, -.16, .3), .11, mat('#ffb3cf', .8), (1, .5, 1)); sphere((sx * .08, -.28, .24), .028, mat('#2f2630', .3))
+        torus((.12, .45, .05), .16, .025, mat('#ff9fc4', .7)); return 1.5
+    for sx in (-1, 1):   # slippers
+        sphere((sx * .26, 0, .1), .22, mat('#ffb3cf', .95), (.8, 1.7, .5)); sphere((sx * .26, -.14, .16), .2, mat('#ff8fb4', .95), (.9, 1.1, .7)); sphere((sx * .26, -.2, .3), .07, mat('#fffaf0', .9))
+    return 1.6
+
+def roundrug():
+    for r, c, z in [(1.45, '#ffe9c9', .02), (1.25, '#ffc9bb', .03), (.95, '#fff3e0', .04), (.55, '#9fd8cf', .05)]: cyl((0, 0, z), r, .03, mat(c, .98), verts=64)
+    return 3.2
+
+def floor_tile(dst):
+    """Seamless plank floor, 4 x 2 units = 768 x 384 px."""
+    s = reset(); s.render.film_transparent = False; s.render.resolution_x = 768; s.render.resolution_y = 384; s.view_settings.exposure = -1.0
+    bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, -.01)); finish(bpy.context.object, mat('#d9a877', .9), False)
+    rnd = random.Random(11); tones = ['#ecc592', '#e6bb86', '#f0cc9c', '#e2b47c', '#ebc28e', '#f3d2a4']
+    for row in range(4):
+        y = -.75 + row * .5; shift = [0, 1.3, .6, 1.8][row]
+        for k in range(2):
+            m = bpy.data.materials.new('p'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = .55
+            tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); nz = nt.nodes.new('ShaderNodeTexNoise'); ramp = nt.nodes.new('ShaderNodeValToRGB')
+            mp.inputs['Location'].default_value = (rnd.uniform(0, 50), rnd.uniform(0, 50), 0); mp.inputs['Scale'].default_value = (1.4, 9, 1)
+            nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 3.0; nz.inputs['Distortion'].default_value = 1.2
+            c = tones[(row * 2 + k * 3 + rnd.randrange(2)) % len(tones)]
+            for el, hexc in zip(ramp.color_ramp.elements, [mix_hex(c, '#a8703c', .16), mix_hex(c, '#ffffff', .1)]):
+                h = hexc.lstrip('#'); el.color = (*[(int(h[i:i+2], 16) / 255) ** 2.2 for i in (0, 2, 4)], 1)
+            ramp.color_ramp.elements[0].position = .32; ramp.color_ramp.elements[1].position = .7
+            nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+            for dup in (-4, 0, 4):
+                bpy.ops.mesh.primitive_cube_add(size=1, location=(-2 + shift + k * 2 + 1 + dup, y, .04)); o = bpy.context.object; o.scale = (1.992, .492, .08)
+                bpy.ops.object.transform_apply(scale=True); bv = o.modifiers.new('b', 'BEVEL'); bv.width = .012; bv.segments = 2; o.data.materials.append(m)
+    cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = 4
+    co = bpy.data.objects.new('c', cam); s.collection.objects.link(co); co.location = (0, 0, 30); s.camera = co
+    s.render.filepath = dst + '.png'; bpy.ops.render.render(write_still=True)
+    Image.open(dst + '.png').convert('RGB').save(dst + '.webp', quality=92, method=6); os.remove(dst + '.png')
+
 # props on water: bluish shadow, or none for pads and swimmers, which get rotated in the game (it draws their shadow itself)
 SHADOW = { 'water/pad': None, 'water/pad_pink': None, 'water/pad_white': None, 'water/frogpad': None, 'water/reeds': (16, 70, 120), 'water/rock': (16, 70, 120),
            'water/duck': None, 'water/duckling': None, 'water/koi_orange': None, 'water/koi_white': None, 'water/koi_gold': None }
 
+# a tuple (builder, degrees) renders the prop turned, so its shadow still falls the right way
 PROPS = {
+    'room/sofa': sofa, 'room/sofa_left': (sofa, -90), 'room/armchair': (lambda: sofa('#8fc7e8', 1), 35), 'room/table': coffee_table, 'room/plant': lambda: potplant(0), 'room/plant2': lambda: potplant(1),
+    'room/bookshelf': bookshelf, 'room/lamp': floorlamp, 'room/cattree': cattree, 'room/catbed': lambda: catbed('#c9b6ff'), 'room/catbed_coral': lambda: catbed('#ffb3a3'), 'room/pouf': pouf,
+    'room/basket': basket, 'room/bowls': bowls, 'room/ball': lambda: toy('ball'), 'room/bone': lambda: toy('bone'), 'room/mouse': lambda: toy('mouse'), 'room/slippers': lambda: toy('slippers'), 'room/rug': roundrug,
     'water/pad': lambda: lilypad(), 'water/pad_pink': lambda: lilypad('#ff9fc4'), 'water/pad_white': lambda: lilypad('#ffffff'), 'water/frogpad': lambda: lilypad(None, True),
     'water/reeds': reeds, 'water/rock': wetrock, 'water/duck': lambda: duck('#ffffff'), 'water/duckling': lambda: duck('#ffe066'),
     'water/koi_orange': lambda: koi('#ff8f4a', '#ffffff'), 'water/koi_white': lambda: koi('#ffffff', '#ff6f5a'), 'water/koi_gold': lambda: koi('#ffd34a', '#ff8f4a'),
@@ -300,13 +451,22 @@ PROPS = {
     'forest/rock': rock, 'forest/fern': fern, 'forest/daisy': lambda: daisy('#ffffff'), 'forest/daisy_pink': lambda: daisy('#ffc1d6'),
 }
 
+if not ONLY or 'room/floor' in ONLY: os.makedirs(os.path.join(OUT, 'room'), exist_ok=True); floor_tile(os.path.join(OUT, 'room', 'floor'))
+
 for name, build in PROPS.items():
     if ONLY and name not in ONLY: continue
+    turn = 0
+    if isinstance(build, tuple): build, turn = build
     MATS.clear(); s = reset(); size = build()
     objs = [o for o in bpy.data.objects if o.type == 'MESH']
+    if name.startswith('room/'): s.render.resolution_x = s.render.resolution_y = 512; s.view_settings.exposure = -1.0   # big flat tops catch a lot of sun
+    if turn:
+        piv = bpy.data.objects.new('pivot', None); s.collection.objects.link(piv)
+        for o in objs: o.parent = piv
+        piv.rotation_euler = (0, 0, math.radians(turn))
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0)); floor = bpy.context.object; floor.is_shadow_catcher = True
     cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = size
-    tint = SHADOW.get(name, (24, 62, 40)); off = 0 if tint is None else size
+    tint = SHADOW.get(name, (86, 52, 28) if name.startswith('room/') else (24, 62, 40)); off = 0 if tint is None else size
     co = bpy.data.objects.new('c', cam); s.collection.objects.link(co); co.location = (off * 0.04, -off * 0.05, 30); s.camera = co
     tmp = os.path.join(OUT, '_tmp'); dst = os.path.join(OUT, name + '.webp'); os.makedirs(os.path.dirname(dst), exist_ok=True)
     # pass 1: the prop alone; pass 2: only the shadow it casts. Combined below, so no light haze ends up around the sprite.
