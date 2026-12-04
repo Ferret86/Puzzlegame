@@ -439,7 +439,7 @@ SHADOW = { 'water/pad': None, 'water/pad_pink': None, 'water/pad_white': None, '
 
 # a tuple (builder, degrees) renders the prop turned, so its shadow still falls the right way
 PROPS = {
-    'room/sofa': sofa, 'room/sofa_left': (sofa, -90), 'room/armchair': (lambda: sofa('#8fc7e8', 1), 35), 'room/table': coffee_table, 'room/plant': lambda: potplant(0), 'room/plant2': lambda: potplant(1),
+    'room/sofa': sofa, 'room/sofa_left': (sofa, 90), 'room/armchair': (lambda: sofa('#8fc7e8', 1), -35), 'room/table': coffee_table, 'room/plant': lambda: potplant(0), 'room/plant2': lambda: potplant(1),
     'room/bookshelf': bookshelf, 'room/lamp': floorlamp, 'room/cattree': cattree, 'room/catbed': lambda: catbed('#c9b6ff'), 'room/catbed_coral': lambda: catbed('#ffb3a3'), 'room/pouf': pouf,
     'room/basket': basket, 'room/bowls': bowls, 'room/ball': lambda: toy('ball'), 'room/bone': lambda: toy('bone'), 'room/mouse': lambda: toy('mouse'), 'room/slippers': lambda: toy('slippers'), 'room/rug': roundrug,
     'water/pad': lambda: lilypad(), 'water/pad_pink': lambda: lilypad('#ff9fc4'), 'water/pad_white': lambda: lilypad('#ffffff'), 'water/frogpad': lambda: lilypad(None, True),
