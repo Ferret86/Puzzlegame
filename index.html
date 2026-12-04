@@ -43,7 +43,7 @@
   .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #e2c49c; }
   .btn.off { opacity:.5; }
   .btn.big, .btn.txt { width:auto; border-radius:999px; padding:0 22px; }
-  .btn.big { background:linear-gradient(180deg,#ffa391,#ff8570); color:#fff; font-size:20px; height:52px; padding:0 30px; box-shadow:0 4px 0 #d96d5a, 0 8px 12px #0002; }
+  .btn.big { flex:none; background:linear-gradient(180deg,#ffa391,#ff8570); color:#fff; font-size:20px; height:52px; padding:0 30px; box-shadow:0 4px 0 #d96d5a, 0 8px 12px #0002; }
   .btn.big:active { box-shadow:0 1px 0 #d96d5a; }
   #wishes { width:100%; display:flex; flex-wrap:wrap; gap:5px; justify-content:center; min-height:28px; flex:none; }
   .chip { display:flex; align-items:center; gap:5px; background:var(--cream); border-radius:999px; padding:1px 8px 1px 2px; font-size:13px; font-weight:700; line-height:1; box-shadow:0 2px 0 #0001, 0 3px 6px #0001; transition:background .2s; }
@@ -52,7 +52,7 @@
   .chip.ok { background:#d9f5c6; } .chip.bad { background:#ffd6cf; }
   .chip .st { font-size:13px; width:12px; text-align:center; }
   #hint { flex:none; font-size:14px; font-weight:700; color:#3f7339; text-align:center; min-height:20px; line-height:1.2; background:#ffffff8c; border-radius:999px; padding:3px 14px; }
-  #boardWrap { flex:none; padding:11px; background:linear-gradient(180deg,#ffa08c,#ff8873); border-radius:26px; box-shadow:0 6px 0 #d96d5a, 0 14px 20px #2d5a2540; position:relative; }
+  #boardWrap { flex:none; padding:11px; background:linear-gradient(180deg,var(--f1,#ffa08c),var(--f2,#ff8873)); border-radius:26px; box-shadow:0 6px 0 var(--fs,#d96d5a), 0 14px 20px #2d5a2540; position:relative; }
   #boardWrap::before { content:""; position:absolute; inset:4px; border:2.5px dashed #fffc; border-radius:21px; pointer-events:none; }
   #board { position:relative; }
   #board > svg.bg { position:absolute; inset:0; width:100%; height:100%; border-radius:13px; }
@@ -96,8 +96,11 @@
   .card p { margin:0 0 16px; font-size:17px; font-weight:500; }
   #winPet { display:flex; justify-content:center; gap:2px; margin:-4px 0 4px; }
   #winPet svg { width:74px; height:74px; overflow:visible; }
-  .lvls { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin:14px 0 18px; width:100%; }
-  .lvls button { position:relative; font:inherit; font-weight:800; font-size:19px; aspect-ratio:1; border:0; border-radius:16px; background:#fff; color:var(--ink); box-shadow:0 3px 0 #e2c49c; cursor:pointer; }
+  #lvls { width:100%; margin-bottom:16px; }
+  #lvls h3 { display:flex; align-items:center; gap:6px; margin:10px 0 6px; font-size:18px; line-height:1; color:#7a5a48; }
+  #lvls h3 svg { width:30px; height:30px; overflow:visible; }
+  .lvls { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; width:100%; }
+  .lvls button { position:relative; font:inherit; font-weight:800; font-size:17px; height:42px; padding:0; border:0; border-radius:13px; background:#fff; color:var(--ink); box-shadow:0 3px 0 #e2c49c; cursor:pointer; }
   .lvls button.done { background:#d9f5c6; box-shadow:0 3px 0 #a9d48e; }
   .lvls button.done::after { content:"♥"; position:absolute; right:3px; top:-4px; font-size:13px; color:var(--coral); }
   .lvls button.cur { outline:3px solid var(--coral); }
@@ -136,7 +139,7 @@
   <button class="btn big" id="bNext"></button>
 </div></div>
 <div class="overlay" id="lvlOv"><div class="card">
-  <h2 data-i18n="levels"></h2><div class="lvls" id="lvls"></div>
+  <h2 data-i18n="levels"></h2><div id="lvls"></div>
   <button class="btn txt" id="bClose" data-i18n="close"></button>
 </div></div>
 
@@ -146,32 +149,50 @@
 // The language is picked with ?lang=xx (remembered afterwards); English is the default.
 const STRINGS = {
   en: {
-    title:'Snuggle Meadow', level:'Level {n} / {total}', levels:'Levels', close:'Close',
+    title:'Snuggle Meadow', level:'{world} · {n} / {total}', levels:'Levels', close:'Close',
+    world_pets:'Pets', world_forest:'Forest', world_zoo:'Zoo',
     sound:'Sound', restart:'Restart', pick:'Choose level',
-    winTitle:'Everyone is snuggled!', winLevel:'Level {n} solved in {moves} moves.',
-    winAll:'You did it – all {total} meadows are full of happy animals!', next:'Next level', again:'Play again',
+    winTitle:'Everyone is snuggled!', winLevel:'Solved in {moves} moves.', winWorld:'{world} complete! Solved in {moves} moves.',
+    winAll:'You did it – every animal in every world is fast asleep!', next:'Next level', nextWorld:'Next world', again:'Play again',
     hintDefault:'Tuck everyone in – and keep them all happy.',
-    hint1:'Drag the animals onto the blanket. Tap to turn them.',
-    hint2:'The cat is picky: her head has to be in the sun.',
-    hint3:'The frog wants his head in the puddle.',
-    hint4:'Fox: head on the pillow. Penguin: no sun, please!',
-    hint5:'The bunny dislikes prickles – the chick wants to be near the bunny.',
-    wish_cat:'Head in the sun', wish_frog:'Head in the puddle', wish_fox:'Head on the pillow',
-    wish_penguin:'No sun!', wish_bunny:'Not next to the hedgehog', wish_chick:'Next to the bunny',
+    h_drag:'Drag the animals onto the blanket. Tap to turn them.',
+    h_cat:'The cat is picky: her head has to be in the sun.',
+    h_hamster:'The hamster wants his head on the pillow.',
+    h_bunny:'The bunny is shy of the dog – the chick wants to be near the bunny.',
+    h_forest:'Welcome to the forest! These friends are sleepy, too.',
+    h_frog:'The frog wants his head in the puddle.',
+    h_fox:'The fox only sleeps with his head on the pillow.',
+    h_owl:'The owl sleeps by day: no sun on her at all!',
+    h_squirrel:'The squirrel keeps away from the fox.',
+    h_zoo:'Off to the zoo! The monkey wants to cuddle up to the panda.',
+    h_lion:'The lion loves the sun – the penguin can\'t stand it.',
+    h_elephant:'The elephant wants her head in the puddle.',
+    wish_cat:'Head in the sun', wish_hamster:'Head on the pillow', wish_bunny:'Not next to the dog', wish_chick:'Next to the bunny',
+    wish_frog:'Head in the puddle', wish_fox:'Head on the pillow', wish_owl:'No sun!', wish_squirrel:'Not next to the fox',
+    wish_penguin:'No sun!', wish_lion:'Head in the sun', wish_elephant:'Head in the puddle', wish_monkey:'Next to the panda',
   },
   de: {
-    title:'Kuschelwiese', level:'Level {n} / {total}', levels:'Level', close:'Schließen',
+    title:'Kuschelwiese', level:'{world} · {n} / {total}', levels:'Level', close:'Schließen',
+    world_pets:'Haustiere', world_forest:'Wald', world_zoo:'Zoo',
     sound:'Ton', restart:'Neu starten', pick:'Level wählen',
-    winTitle:'Alle kuscheln!', winLevel:'Level {n} gelöst in {moves} Zügen.',
-    winAll:'Geschafft – alle {total} Wiesen sind voller glücklicher Tiere!', next:'Nächstes Level', again:'Nochmal von vorn',
+    winTitle:'Alle kuscheln!', winLevel:'Gelöst in {moves} Zügen.', winWorld:'{world} geschafft! Gelöst in {moves} Zügen.',
+    winAll:'Geschafft – alle Tiere in allen Welten schlafen tief und fest!', next:'Nächstes Level', nextWorld:'Nächste Welt', again:'Nochmal von vorn',
     hintDefault:'Alle Tiere müssen auf die Decke – und zufrieden sein.',
-    hint1:'Zieh die Tiere auf die Decke. Antippen dreht sie.',
-    hint2:'Die Katze ist wählerisch: Ihr Kopf muss in die Sonne.',
-    hint3:'Der Frosch will mit dem Kopf in die Pfütze.',
-    hint4:'Fuchs: Kopf aufs Kissen. Pinguin: bloß keine Sonne!',
-    hint5:'Der Hase mag keine Stacheln – das Küken will zum Hasen.',
-    wish_cat:'Kopf in die Sonne', wish_frog:'Kopf in die Pfütze', wish_fox:'Kopf aufs Kissen',
-    wish_penguin:'Keine Sonne!', wish_bunny:'Nicht neben den Igel', wish_chick:'Neben den Hasen',
+    h_drag:'Zieh die Tiere auf die Decke. Antippen dreht sie.',
+    h_cat:'Die Katze ist wählerisch: Ihr Kopf muss in die Sonne.',
+    h_hamster:'Der Hamster will mit dem Kopf aufs Kissen.',
+    h_bunny:'Der Hase hat Angst vor dem Hund – das Küken will zum Hasen.',
+    h_forest:'Willkommen im Wald! Auch hier sind alle müde.',
+    h_frog:'Der Frosch will mit dem Kopf in die Pfütze.',
+    h_fox:'Der Fuchs schläft nur mit dem Kopf auf dem Kissen.',
+    h_owl:'Die Eule schläft am Tag: bloß keine Sonne!',
+    h_squirrel:'Das Eichhörnchen hält Abstand zum Fuchs.',
+    h_zoo:'Ab in den Zoo! Der Affe will sich an den Panda kuscheln.',
+    h_lion:'Der Löwe liebt die Sonne – der Pinguin gar nicht.',
+    h_elephant:'Der Elefant will mit dem Kopf in die Pfütze.',
+    wish_cat:'Kopf in die Sonne', wish_hamster:'Kopf aufs Kissen', wish_bunny:'Nicht neben den Hund', wish_chick:'Neben den Hasen',
+    wish_frog:'Kopf in die Pfütze', wish_fox:'Kopf aufs Kissen', wish_owl:'Keine Sonne!', wish_squirrel:'Nicht neben den Fuchs',
+    wish_penguin:'Keine Sonne!', wish_lion:'Kopf in die Sonne', wish_elephant:'Kopf in die Pfütze', wish_monkey:'Neben den Panda',
   },
 };
 let lang = 'en';
@@ -186,25 +207,43 @@ function applyLang() {
 /*LEVELS*/
 // Each level is written as its solution: one letter per animal, UPPERCASE = head, # = bush (no cell).
 // tiles: s = sunny spot, w = puddle, k = pillow. hint = key in STRINGS.
-const LETTERS = { k:'cat', a:'cat', f:'frog', x:'fox', g:'penguin', h:'bunny', i:'hedgehog', u:'chick', d:'dachshund', p:'panda', s:'pig' };
-const LEVELS = [
-  { hint:'hint1',
-    grid:['Aaa','Bbc','bbC'], map:{a:'dachshund',b:'panda',c:'pig'}, tiles:['...','...','...'] },
-  { hint:'hint2',
-    grid:['Kkk','dPp','dpp','DSs'], tiles:['s..','...','..s','...'] },
-  { hint:'hint3',
-    grid:['Fffk','Hhfk','hpPK','hppI'], tiles:['w...','.s..','...s','....'] },
-  { hint:'hint4',
-    grid:['Xxxd','gGxd','ggsD','gsSs'], tiles:['k..s','...s','..s.','....'] },
-  { hint:'hint5',
-    grid:['HhDI','hhdi','Updi','pPss','ppSs'], tiles:['....','....','....','....','....'] },
-  { grid:['KkkfF','xxkfg','Xxhfg','dUHGg','dDdsS'],
-    tiles:['s.s.w','.....','k....','.....','...s.'] },
-  { grid:['#Ppp#','IppFf','iidff','XxdKk','xxDk#'], tiles:['.....','...w.','.....','kw.s.','.....'] },
-  { grid:['GggHh','ggshh','KssSU','kkddD','xkffi','XxFfI'], tiles:['.....','.....','s.s..','....s','.....','k.w..'] },
-  { grid:['Kk#Ff','kaAff','xaagG','Xxpgg','dxpPg','Dddpp'], tiles:['s..w.','..s..','.....','k....','..s..','s....'] },
-  { grid:['Hhh#Ii','hUssii','KksSdD','kkffdx','ggFfdx','GggpPX'], tiles:['......','..s...','s....s','......','..w...','...s.k'] },
+const LETTERS = { k:'cat', d:'dachshund', h:'bunny', u:'chick', m:'hamster', s:'pig',
+  x:'fox', f:'frog', i:'hedgehog', o:'owl', q:'squirrel', b:'bear',
+  g:'penguin', p:'panda', l:'lion', e:'elephant', y:'monkey' };
+// Each world has its own animals, blanket colours (a/b/c = gingham, f1/f2/fs = border) and levels.
+const WORLDS = [
+  { key:'pets', icon:'cat', theme:{ a:'#fffaf1', b:'#ffe6da', c:'#ffc9bb', dot:'#ff9f8a', f1:'#ffa08c', f2:'#ff8873', fs:'#d96d5a' }, levels:[
+    { hint:'h_drag', grid:['Ddd','Ssm','ssM'], tiles:['...','...','...'] },
+    { hint:'h_cat', grid:['Kkk','dSs','dss','DMm'], tiles:['s..','...','..s','...'] },
+    { hint:'h_hamster', grid:['Mmkk','smkK','sSdd','ssDd'], tiles:['k...','...s','....','s...'] },
+    { hint:'h_bunny', grid:['HhUs','hhSs','kksd','KkDd'], tiles:['...s','....','....','s...'] },
+    { grid:['KkMm','kkmd','Hhsd','hUsD','sSsd'], tiles:['s.k.','....','...s','....','.k..'] },
+    { grid:['KkkMm','aAkmh','aasHh','dasSU','dDdss'], map:{a:'cat'}, tiles:['s..k.','.s...','....s','.....','k....'] },
+    { grid:['#KkHh','ddkhh','dMkUs','dmmss','DaaSs','aaA#s'], map:{a:'cat'}, tiles:['.s...','.....','.k...','....s','.....','..s.k'] },
+    { grid:['KkkMmm','kHhUms','ahhsSs','aAnndd','aaNndd','ccCcDd'], map:{a:'cat',n:'hamster',c:'pig'}, tiles:['s..k..','......','.....s','.s....','..k...','k.....'] },
+  ]},
+  { key:'forest', icon:'fox', theme:{ a:'#f6fffb', b:'#d9f4ea', c:'#b3e4d5', dot:'#4fbfa5', f1:'#5fcab0', f2:'#45b399', fs:'#2f8f7a' }, levels:[
+    { hint:'h_forest', grid:['Bbb','bbI','Xxi'], tiles:['...','...','...'] },
+    { hint:'h_frog', grid:['Ffb','ifb','iBb','Iii'], tiles:['w..','...','..w','...'] },
+    { hint:'h_fox', grid:['Xxff','xxfF','bBii','bbbI'], tiles:['k...','...w','....','w..k'] },
+    { hint:'h_owl', grid:['OoXx','obbx','oBbx','iIbF'], tiles:['..k.','.s..','..s.','.s.w'] },
+    { hint:'h_squirrel', grid:['QqbbB','qfbbx','iFfxx','iifXx','IooOo'], tiles:['..s..','....w','.w...','s..k.','.....'] },
+    { grid:['#OoqQ','xxobb','XxoBb','fFiib','ffiI#'], tiles:['...s.','.s...','k....','.w.s.','w....'] },
+    { grid:['BbbOo','bbqoo','iQqfF','iiqff','Iiixx','nnNxX'], map:{n:'bear'}, tiles:['s....','.....','..s.w','.....','k....','.w..k'] },
+    { grid:['OooBbb','oqQbbb','oqiiFf','nnIiff','nNxxcc','GgXxcC'], map:{n:'owl',c:'frog',g:'hedgehog'}, tiles:['...s.k','.s....','....w.','..s...','......','..k..w'] },
+  ]},
+  { key:'zoo', icon:'panda', theme:{ a:'#fcf8ff', b:'#eee2ff', c:'#dbc8fb', dot:'#a98be8', f1:'#b79cf0', f2:'#a084e2', fs:'#7d5fc2' }, levels:[
+    { hint:'h_zoo', grid:['Ppp','pEe','Yye'], tiles:['...','...','...'] },
+    { hint:'h_lion', grid:['Lll','pPl','ppg','Ggg'], tiles:['s..','...','.s.','...'] },
+    { hint:'h_elephant', grid:['EeeY','eePy','Lppg','llGg'], tiles:['w...','....','s...','.w..'] },
+    { grid:['GgLl','ggll','PpYe','ppyE','ppee'], tiles:['..s.','....','s...','...w','..w.'] },
+    { grid:['LllgG','lpPgg','EppyY','eepnn','eennN'], map:{n:'lion'}, tiles:['s....','..s..','w....','.....','.w..s'] },
+    { grid:['PppLl','pp#ll','YyEee','ggGe#','ggnnN'], map:{n:'lion'}, tiles:['...s.','.s...','..w..','.....','.w..s'] },
+    { grid:['GggeE','gLlee','gllpp','YyPpp','nnNaa','nAaaa'], map:{n:'lion',a:'elephant'}, tiles:['....w','.s...','...s.','.....','..s..','.w...'] },
+    { grid:['LllPpp','lYyppp','GgEeeN','gggenn','AaccDn','aacCdd'], map:{n:'lion',a:'penguin',c:'elephant',d:'panda'}, tiles:['s....w','....s.','..w..s','......','..s...','...w..'] },
+  ]},
 ];
+const LEVELS = WORLDS.flatMap((w, wi) => w.levels.map((l, i) => ({ ...l, world:wi, no:i })));
 /*END*/
 
 // ---------- Animals ----------
@@ -214,12 +253,19 @@ const SPECIES = {
   frog:  { body:'#86cf6e', line:'#3f8a3a', light:'#c9efb0', wish:{t:'headOn', v:'w'} },
   fox:   { body:'#f28c3a', line:'#a8521a', light:'#fff3e6', wish:{t:'headOn', v:'k'} },
   penguin: { body:'#46557e', line:'#262f4d', light:'#ffffff', paw:'#ffa63d', wish:{t:'avoid', v:'s'} },
-  bunny:    { body:'#f7efe4', line:'#b39a82', light:'#ffffff', wish:{t:'notNear', v:'hedgehog'} },
+  bunny:    { body:'#f7efe4', line:'#b39a82', light:'#ffffff', wish:{t:'notNear', v:'dachshund'} },
   chick:  { body:'#ffdc5e', line:'#c79a1e', light:'#fff3b8', paw:'#ffa63d', wish:{t:'near', v:'bunny'} },
   hedgehog:    { body:'#8d6748', line:'#573a25', light:'#f0d6b5' },
   dachshund:  { body:'#bf7a45', line:'#75431f', light:'#e6b88a' },
   panda:   { body:'#fbfaf6', line:'#4a4750', light:'#35323b', dark:'#35323b' },
   pig: { body:'#f9b9c8', line:'#c26d86', light:'#ffdbe4', snout:'#f48fab' },
+  hamster:  { body:'#f4c27d', line:'#b37a36', light:'#fff6e6', wish:{t:'headOn', v:'k'} },
+  bear:     { body:'#b98a5e', line:'#70482a', light:'#ecd2ae' },
+  owl:      { body:'#a98a6e', line:'#62492f', light:'#f6e8cf', paw:'#ffa63d', wish:{t:'avoid', v:'s'} },
+  squirrel: { body:'#cf6f3f', line:'#7f3b1c', light:'#ffe9d2', wish:{t:'notNear', v:'fox'} },
+  lion:     { body:'#f6c75f', line:'#b0782a', light:'#fff3d6', mane:'#cf7a30', wish:{t:'headOn', v:'s'} },
+  elephant: { body:'#aebbd2', line:'#65748f', light:'#cdd7e8', wish:{t:'headOn', v:'w'} },
+  monkey:   { body:'#96664a', line:'#57351f', light:'#f3d5b0', wish:{t:'near', v:'panda'} },
 };
 const mir = s => s + `<g transform="scale(-1 1)">${s}</g>`;
 const mix = (h, k, a) => '#' + [1,3,5].map(i => Math.round(parseInt(h.slice(i,i+2),16)*(1-a) + parseInt(k.slice(i,i+2),16)*a).toString(16).padStart(2,'0')).join('');
@@ -270,16 +316,42 @@ const FACE = {
   chick(sp, m) { return `<path d="M0 -43 q-6 -11 -13 -8 M0 -43 q0 -13 4 -15 M0 -43 q8 -9 14 -5" fill="none" stroke="${sp.line}" stroke-width="4.5" stroke-linecap="round"/>`
     + blush(14,27) + eyes(m,0,16) + `<path d="M-8 10 L0 6 L8 10 L0 17 Z" fill="#ffa63d" stroke="#c9741a" stroke-width="2.5" stroke-linejoin="round"/>`; },
 };
+const roundEar = (sp, x, y, r, inner, ir) => mir(`<circle cx="${-x}" cy="${y}" r="${r}" fill="${sp.body}" stroke="${sp.line}" stroke-width="4.5"/><circle cx="${-x}" cy="${y}" r="${ir}" fill="${inner}"/>`);
+const teeth = sp => `<rect x="-3.2" y="19" width="6.4" height="5.5" rx="1.6" fill="#fff" stroke="${sp.line}" stroke-width="1.3"/>`;
+Object.assign(FACE, {
+  hamster(sp, m) { return roundEar(sp, 27, -35, 10, '#f9bccb', 4.5) + mir(`<ellipse cx="-17" cy="17" rx="19" ry="14" fill="${sp.light}"/>`)
+    + blush(16,31) + eyes(m,-2) + `<ellipse cx="0" cy="9" rx="3.6" ry="2.8" fill="#f58aa0"/>` + mouth(m,14,4) + (m==='grumpy' ? '' : teeth(sp)); },
+  bear(sp, m) { return roundEar(sp, 28, -35, 12, sp.light, 5.5) + `<ellipse cx="0" cy="15" rx="17" ry="13" fill="${sp.light}"/>`
+    + blush(14,32) + eyes(m,-4) + `<ellipse cx="0" cy="9" rx="6" ry="4.5" fill="${INK}"/>` + mouth(m,17,4); },
+  owl(sp, m) { return mir(ear(sp,'M-41 -24 L-39 -49 L-17 -40')) + mir(`<circle cx="-17" cy="0" r="18" fill="${sp.light}"/>`)
+    + eyes(m,0,17) + blush(20,31) + `<path d="M-6 9 L6 9 L0 19 Z" fill="#ffa63d" stroke="#c9741a" stroke-width="2.5" stroke-linejoin="round"/>`; },
+  squirrel(sp, m) { return mir(ear(sp,'M-39 -22 L-36 -50 L-15 -38') + `<path d="M-33 -28 L-32 -42 L-22 -36 Z" fill="#f7b6c2"/>`)
+    + mir(`<ellipse cx="-15" cy="18" rx="16" ry="12" fill="${sp.light}"/>`) + blush(15,32) + eyes(m,-2)
+    + `<ellipse cx="0" cy="10" rx="4.5" ry="3.5" fill="${INK}"/>` + mouth(m,15,4) + (m==='grumpy' ? '' : teeth(sp)); },
+  lion(sp, m) { let mane = ''; for (let i=0; i<10; i++) { const a = i*Math.PI/5; mane += `<circle cx="${(Math.sin(a)*32).toFixed(1)}" cy="${(-Math.cos(a)*32+1).toFixed(1)}" r="12.5" fill="${sp.mane}"/>`; }
+    return mane + mir(`<circle cx="-22" cy="-25" r="8" fill="${sp.body}" stroke="${sp.line}" stroke-width="3.5"/>`) + `<circle cx="0" cy="2" r="30" fill="${sp.body}"/>`
+    + mir(`<ellipse cx="-8" cy="15" rx="10" ry="8" fill="${sp.light}"/>`) + blush(12,21) + eyes(m,-3,13,INK,'#fff',7)
+    + `<path d="M-5 8 h10 l-5 6 z" fill="#8a4b2a" stroke="#8a4b2a" stroke-width="2" stroke-linejoin="round"/>` + mouth(m,17,4); },
+  elephant(sp, m) { const tr = 'M0 4 C0 16 -1 20 3 24 C6 27 11 25 10 21';
+    return mir(`<ellipse cx="-39" cy="-6" rx="11" ry="24" fill="${sp.light}" stroke="${sp.line}" stroke-width="4"/><ellipse cx="-39" cy="-6" rx="5" ry="15" fill="#f4b8c8"/>`)
+    + blush(9,29) + eyes(m,-7,17) + `<path d="${tr}" fill="none" stroke="${sp.line}" stroke-width="15" stroke-linecap="round"/><path d="${tr}" fill="none" stroke="${sp.light}" stroke-width="9" stroke-linecap="round"/>`; },
+  monkey(sp, m) { return mir(`<circle cx="-40" cy="-4" r="10" fill="${sp.light}" stroke="${sp.line}" stroke-width="4"/>`)
+    + mir(`<circle cx="-13" cy="-4" r="17" fill="${sp.light}"/>`) + `<ellipse cx="0" cy="15" rx="25" ry="17" fill="${sp.light}"/>`
+    + blush(17,25) + eyes(m,-3,13,INK,'#fff',7) + mir(`<circle cx="-3" cy="9" r="1.7" fill="${sp.line}"/>`) + mouth(m,16,7); },
+});
 // patterns on body cells (local to the cell centre)
 const DECO = {
   cat: sp => [-22,0,22].map(y=>`<path d="M-17 ${y-3} q17 9 34 0" fill="none" stroke="#8f89aa" stroke-width="5.5" stroke-linecap="round"/>`).join(''),
   frog: sp => `<circle cx="-17" cy="-14" r="7.5" fill="${sp.light}"/><circle cx="15" cy="9" r="10" fill="${sp.light}"/><circle cx="-11" cy="21" r="5" fill="${sp.light}"/>`,
-  penguin: sp => `<ellipse cx="0" cy="0" rx="30" ry="30" fill="#fff"/>`,
+  owl: sp => [[-16,-14],[14,-4],[-8,16]].map(([x,y])=>`<path d="M${x-9} ${y-3} q9 10 18 0" fill="none" stroke="${sp.light}" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>`).join(''),
   dachshund: sp => `<ellipse cx="0" cy="0" rx="20" ry="20" fill="${sp.light}" opacity=".45"/>`,
 };
 const SPIKES = [[-27,-27],[0,-31],[27,-27],[-31,0],[31,0],[-27,27],[0,31],[27,27],[-13,-12],[13,-12],[0,6],[-14,14],[14,14]];
 const TAIL = {
   fox: sp => `<circle r="16" fill="${sp.light}"/>`,
+  squirrel: sp => `<circle r="24" fill="${mix(sp.body,'#ffffff',.25)}" stroke="${sp.line}" stroke-width="3.5"/><path d="M-9 6 q-3 -17 9 -15 q10 3 4 12" fill="none" stroke="${sp.line}" stroke-width="3.5" stroke-linecap="round"/>`,
+  lion: sp => `<circle r="13" fill="${sp.mane}" stroke="${sp.line}" stroke-width="3.5"/>`,
+  monkey: sp => `<path d="M-11 7 q-2 -19 12 -14 q11 5 2 14 q-7 5 -10 -4" fill="none" stroke="${sp.line}" stroke-width="5" stroke-linecap="round"/>`,
   bunny: sp => `<circle r="12" fill="#fff" stroke="${sp.line}" stroke-width="3.5"/>`,
   pig: sp => `<path d="M-9 5 q-1 -15 10 -11 q9 4 2 11 q-6 4 -8 -3" fill="none" stroke="${sp.snout}" stroke-width="4.5" stroke-linecap="round"/>`,
 };
@@ -342,8 +414,8 @@ const TILE_BG = { s:'#fff0a3', w:'#d4efff', k:'#ffe0ec' }, TILE_EDGE = { s:'#ffd
 const $ = id => document.getElementById(id);
 let L, lvl = 0, pieces = [], cols, rows, cell = 60, tcell = 30, won = false, drag = null, moves = 0;
 let solved = new Set(), sound = true, actx = null, winT = 0;
-try { solved = new Set(JSON.parse(localStorage.getItem('kw_solved')||'[]')); lvl = Math.min(LEVELS.length-1, +(localStorage.getItem('kw_lvl')||0)); } catch(e) {}
-const save = () => { try { localStorage.setItem('kw_solved', JSON.stringify([...solved])); localStorage.setItem('kw_lvl', lvl); } catch(e) {} };
+try { solved = new Set(JSON.parse(localStorage.getItem('sm_solved')||'[]')); lvl = Math.min(LEVELS.length-1, +(localStorage.getItem('sm_lvl')||0)); } catch(e) {}
+const save = () => { try { localStorage.setItem('sm_solved', JSON.stringify([...solved])); localStorage.setItem('sm_lvl', lvl); } catch(e) {} };
 
 function beep(notes, type='sine', vol=.12) {
   if (!sound) return;
@@ -423,6 +495,8 @@ function layout() {
   pieces.forEach(p => p.el.firstChild && size(p));
 }
 function drawBoard() {
+  const T = WORLDS[L.world].theme, bw = $('boardWrap').style;
+  bw.setProperty('--f1', T.f1); bw.setProperty('--f2', T.f2); bw.setProperty('--fs', T.fs);
   let s = '', badges = '';
   for (let y=0; y<rows; y++) for (let x=0; x<cols; x++) {
     const X = x*100, Y = y*100, t = tileAt(x,y);
@@ -431,8 +505,8 @@ function drawBoard() {
       continue;
     }
     // gingham picnic blanket
-    s += `<rect x="${X}" y="${Y}" width="100" height="100" fill="${x%2 && y%2 ? '#ffc9bb' : (x+y)%2 ? '#ffe6da' : '#fffaf1'}"/>`;
-    s += `<circle cx="${X+50}" cy="${Y+50}" r="3" fill="#ff9f8a" opacity=".28"/>`;
+    s += `<rect x="${X}" y="${Y}" width="100" height="100" fill="${x%2 && y%2 ? T.c : (x+y)%2 ? T.b : T.a}"/>`;
+    s += `<circle cx="${X+50}" cy="${Y+50}" r="3" fill="${T.dot}" opacity=".28"/>`;
     if (TILE_BG[t]) {
       s += `<rect x="${X+6}" y="${Y+6}" width="88" height="88" rx="24" fill="${TILE_BG[t]}" stroke="${TILE_EDGE[t]}" stroke-width="3"/>`;
       s += `<g transform="translate(${X+50} ${Y+50})">${tileIcon(t)}</g>`;
@@ -479,9 +553,9 @@ function win() {
     z.className = 'zz'; z.textContent = 'z'; z.style.left = r.left + p.cells[0][0]*cell + cell*.7 + 'px'; z.style.top = r.top + p.cells[0][1]*cell + 'px'; z.style.fontSize = cell*.35+'px';
     document.body.appendChild(z); setTimeout(()=>z.remove(), 1700);
   }, i*90));
-  const last = lvl === LEVELS.length-1;
-  $('winTxt').textContent = last ? t('winAll', {total:LEVELS.length}) : t('winLevel', {n:lvl+1, moves});
-  $('bNext').textContent = t(last ? 'again' : 'next');
+  const last = lvl === LEVELS.length-1, endW = L.no === WORLDS[L.world].levels.length-1;
+  $('winTxt').textContent = last ? t('winAll') : t(endW ? 'winWorld' : 'winLevel', {world:t('world_'+WORLDS[L.world].key), moves});
+  $('bNext').textContent = t(last ? 'again' : endW ? 'nextWorld' : 'next');
   const kinds = [...new Set(pieces.map(p=>p.sp))].sort(()=>Math.random()-.5).slice(0,3);
   $('winPet').innerHTML = kinds.map(k => `<svg viewBox="-8 -14 116 122">${pieceSVG(k, [[0,0]], 'happy')}</svg>`).join('');
   winT = setTimeout(() => {
@@ -499,7 +573,7 @@ function load(n) {
   clearTimeout(winT); document.querySelectorAll('.zz,.fx').forEach(e => e.remove());
   lvl = n; L = LEVELS[n]; won = false; moves = 0; drag = null; save();
   $('winOv').classList.remove('show'); $('lvlOv').classList.remove('show');
-  $('lvlLabel').textContent = t('level', {n:n+1, total:LEVELS.length});
+  $('lvlLabel').textContent = t('level', {world:t('world_'+WORLDS[L.world].key), n:L.no+1, total:WORLDS[L.world].levels.length});
   $('hint').textContent = t(L.hint || 'hintDefault');
   document.querySelectorAll('body > .piece').forEach(e => e.remove());
   pieces = parseLevel(L); drawBoard(); $('tray').innerHTML = '';
@@ -571,7 +645,9 @@ $('bNext').onclick = () => load((lvl+1) % LEVELS.length);
 $('bClose').onclick = () => $('lvlOv').classList.remove('show');
 $('bSound').onclick = () => { sound = !sound; $('bSound').classList.toggle('off', !sound); if (sound) beep([[660,.08]]); };
 $('bLevels').onclick = () => {
-  $('lvls').innerHTML = LEVELS.map((_,i) => `<button class="${solved.has(i)?'done':''} ${i===lvl?'cur':''}" data-i="${i}">${i+1}</button>`).join('');
+  let i = 0;
+  $('lvls').innerHTML = WORLDS.map(w => `<h3><svg viewBox="-8 -14 116 122">${pieceSVG(w.icon, [[0,0]], 'awake')}</svg>${t('world_'+w.key)}</h3><div class="lvls">`
+    + w.levels.map((_, n) => { const k = i++; return `<button class="${solved.has(k)?'done':''} ${k===lvl?'cur':''}" data-i="${k}">${n+1}</button>`; }).join('') + `</div>`).join('');
   $('lvlOv').classList.add('show');
 };
 $('lvls').onclick = e => { const i = e.target.dataset.i; if (i !== undefined) load(+i); };
