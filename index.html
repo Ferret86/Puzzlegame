@@ -20,6 +20,9 @@
   #scene .ground, #scene .layer { position:absolute; inset:0; width:100%; height:100%; }
   .deco { position:absolute; translate:-50% -50%; rotate:var(--r,0deg); }
   .deco svg, .flyer svg { display:block; width:100%; overflow:visible; }
+  .deco img { display:block; width:100%; }
+  .breeze { animation:breeze 5s ease-in-out infinite alternate; }
+  @keyframes breeze { from{transform:rotate(-1.5deg) scale(1)} to{transform:rotate(1.5deg) scale(1.03)} }
   .bob { animation:bob 1.9s ease-in-out infinite alternate; }
   @keyframes bob { from{transform:scale(1)} to{transform:scale(1.08)} }
   .sway { animation:sway 5s ease-in-out infinite alternate; }
@@ -113,7 +116,7 @@
   @keyframes zf { 0%{opacity:0; transform:translate(0,0) scale(.5)} 18%{opacity:1} 100%{opacity:0; transform:translate(18px,-36px) scale(1.25)} }
   .fx { position:fixed; pointer-events:none; z-index:60; font-weight:800; animation:fx 1.1s ease-out forwards; }
   @keyframes fx { from{opacity:1; transform:translate(0,0) scale(.4)} 30%{opacity:1; transform:translate(calc(var(--dx)*.4),-22px) scale(1.15)} to{opacity:0; transform:translate(var(--dx),-58px) scale(.9)} }
-  @media (prefers-reduced-motion:reduce) { svg .blink, svg .breathe, svg .face.grumpy, .sway, .bob, .crawl, svg .flap, svg .ripple, svg .flow, svg .bobz, svg .shimmer { animation:none; } svg .step { animation:none; opacity:1; } .flyer, .cshadow, .gust { display:none; } }
+  @media (prefers-reduced-motion:reduce) { svg .blink, svg .breathe, svg .face.grumpy, .sway, .bob, .crawl, svg .flap, svg .ripple, svg .flow, svg .bobz, svg .shimmer, .breeze { animation:none; } svg .step { animation:none; opacity:1; } .flyer, .cshadow, .gust { display:none; } }
 
   .overlay { position:fixed; inset:0; background:#3d5a3299; display:none; align-items:center; justify-content:center; z-index:100; padding:20px; overflow:hidden; }
   .overlay.show { display:flex; }
@@ -497,6 +500,8 @@ const ART = {
     + (who === 'duck' ? `<g>${spinner(22)}<g transform="translate(38 0)">${DUCK('#fff','#ffa63d')}</g><g transform="rotate(-32) translate(38 0) scale(.55)">${DUCK('#ffe066','#ffa63d')}</g><g transform="rotate(-54) translate(38 0) scale(.55)">${DUCK('#ffe066','#ffa63d')}</g><g transform="rotate(-76) translate(38 0) scale(.55)">${DUCK('#ffe066','#ffa63d')}</g></g>`
       : `<g>${spinner(15)}<g transform="translate(34 0)">${KOI('#ff8f4a','#fff')}</g><g transform="rotate(170) translate(40 0)">${KOI('#fff','#ff6f5a')}</g></g><g>${spinner(24)}<g transform="rotate(80) translate(22 0) scale(.8)">${KOI('#ffd34a','#ff8f4a')}</g></g>`)
     + spark(-62, 6, 0) + spark(64, -4, 1.2) + spark(-8, -46, .6, .7) + spark(28, 44, 1.9, .8) + spark(-30, -6, 2.3, .6)); },
+  // sprites rendered with Blender (tools/render_props.py)
+  img: n => `<img src="assets/${n}.webp" alt="" draggable="false">`,
   // --- home ---
   sofa: c => { const d = mix(c, '#000000', .16), l = mix(c, '#ffffff', .3); return V('-92 -52 184 104', sh(84,42,4,8) + `<rect x="-84" y="-44" width="168" height="88" rx="22" fill="${c}" stroke="${d}" stroke-width="3.5"/><rect x="-84" y="-44" width="168" height="28" rx="14" fill="${d}"/><rect x="-84" y="-44" width="26" height="88" rx="13" fill="${d}"/><rect x="58" y="-44" width="26" height="88" rx="13" fill="${d}"/>`
     + `<rect x="-55" y="-13" width="53" height="52" rx="12" fill="${l}" stroke="${d}" stroke-width="2"/><rect x="2" y="-13" width="53" height="52" rx="12" fill="${l}" stroke="${d}" stroke-width="2"/><rect x="-58" y="-26" width="30" height="30" rx="8" transform="rotate(-14 -43 -11)" fill="#ffd34a" stroke="#d9a51a" stroke-width="2"/>`
@@ -627,12 +632,14 @@ const SCENES = {
     fly:[] },
   forest: { g:'#93cf8a', base:'grass', ground:'linear-gradient(160deg,#a8dc9c,#80c27c)', grass:['#3f8f55','#fff','#ffe17a'], tufts:['#4fa55f','#74c47f'],
     paths:[ ['water','M70 -6 C 78 14 99 18 108 36'], ['water','M-8 58 C 6 62 12 82 3 108'] ],
-    deco:[ ['wstone','',88.6,15.8,34,'',40], ['wstone','',78,6.5,26,'',10], ['wstone','',6.1,74.8,34,'',80], ['wstone','',8,90,24,'',110], ['treetop','',4,9,134,'sway'], ['treetop','',97,52,150,'sway'], ['treetop','',95,92,132,'sway'], ['treetop','',23,5,92,'sway'], ['treetop','',16,47,104,'sway'],
-      ['pinetop','',14,25,92,'sway'], ['pinetop','',88,68,96,'sway',10], ['pinetop','',22,93,104,'sway'], ['pinetop','',60,3,84,'sway',15], ['pinetop','',99,24,90,'sway'],
-      ['stump','',21,36,56], ['log','',80,80,112,'',-15], ['shroom','#ff6f6f',25,27,34,'bob'], ['shroom','#ffb347',28,31,22,'bob'], ['shroom','#ff6f6f',77,44,32,'bob'], ['shroom','#ff6f6f',17,74,36,'bob'], ['shroom','#c9a7ff',85,90,28,'bob'], ['shroom','#ffb347',73,58,24,'bob'],
-      ['fern','',9,40,60], ['fern','',91,40,56], ['fern','',27,82,58], ['fern','',74,96,56], ['bush','#ff6f8e',27,62,64], ['bush','#7c8fe8',76,30,58],
-      ['acorn','',15,62,20,'',-30], ['acorn','',82,56,18,'',40], ['acorn','',24,18,16,'',100], ['leaf','#ffb347',19,53,18,'',30], ['leaf','#e8734a',80,62,16,'',200], ['leaf','#ffd34a',12,86,18,'',120], ['leaf','#ffb347',86,12,16,'',70],
-      ['snail','',72,72,34,'crawl slow',-150], ['ladybug','',20,80,20,'crawl',15] ],
+    deco:[ ['wstone','',88.6,15.8,34,'',40], ['wstone','',78,6.5,26,'',10], ['wstone','',6.1,74.8,34,'',80], ['wstone','',8,90,24,'',110],
+      ['img','forest/tree',4,9,190,'breeze'], ['img','forest/tree2',97,52,210,'breeze'], ['img','forest/tree',95,92,186,'breeze',90], ['img','forest/tree2',23,5,130,'breeze'], ['img','forest/tree',16,47,150,'breeze',200],
+      ['img','forest/pine',14,25,150,'breeze'], ['img','forest/pine2',88,68,156,'breeze'], ['img','forest/pine',22,93,166,'breeze'], ['img','forest/pine2',60,3,136,'breeze'], ['img','forest/pine',99,24,146,'breeze'],
+      ['img','forest/stump',21,36,96], ['img','forest/log',80,81,170,'',-15], ['img','forest/mushrooms',25,28,84,'bob'], ['img','forest/shroom_red',77,44,56,'bob'], ['img','forest/mushrooms',17,74,90,'bob',120], ['img','forest/shroom_purple',85,91,50,'bob'], ['img','forest/shroom_orange',73,58,44,'bob'],
+      ['img','forest/fern',9,40,92,'breeze'], ['img','forest/fern',91,40,86,'breeze',40], ['img','forest/fern',27,82,88,'breeze',80], ['img','forest/fern',74,96,86,'breeze',160], ['img','forest/bush_berry',27,62,100], ['img','forest/bush_blue',76,30,92],
+      ['img','forest/rock',12,60,74], ['img','forest/rock',83,56,60,'',0], ['img','forest/daisy',30,44,44,'bob'], ['img','forest/daisy_pink',72,70,40,'bob'], ['img','forest/daisy',70,22,38,'bob'], ['img','forest/daisy_pink',10,84,42,'bob'],
+      ['acorn','',15,66,20,'',-30], ['acorn','',82,62,18,'',40], ['acorn','',24,18,16,'',100], ['leaf','#ffb347',19,53,18,'',30], ['leaf','#e8734a',80,64,16,'',200], ['leaf','#ffd34a',12,88,18,'',120], ['leaf','#ffb347',86,12,16,'',70],
+      ['snail','',72,74,34,'crawl slow',-150], ['ladybug','',20,80,20,'crawl',15] ],
     fly:[ ['leaf','#ffb347',14,16,24,1], ['leaf','#e8734a',38,13,30,1], ['leaf','#ffd34a',64,15,36,1], ['leaf','#b6dd6a',84,14,27,1], ['butterfly','#fff',52,22,34] ] },
   lake: { g:'#6cc8f4', base:'water',
     paths:[],
