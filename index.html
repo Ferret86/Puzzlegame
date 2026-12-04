@@ -320,11 +320,6 @@ function pieceSVG(spKey, cells, mood) {
     const c = cells[tail], nb = cells.find(o => Math.abs(o[0]-c[0])+Math.abs(o[1]-c[1])===1);
     const dx = c[0]-nb[0], dy = c[1]-nb[1], cx = c[0]*100+50, cy = c[1]*100+50;
     if (TAIL[spKey]) deco += `<g transform="translate(${cx-dx*4} ${cy-dy*4})">${TAIL[spKey](sp)}</g>`;
-    if (spKey!=='hedgehog') for (const k of [-1,1]) {
-      const px = cx + dx*31 + (-dy)*17*k, py = cy + dy*31 + dx*17*k;
-      deco += `<ellipse cx="${px}" cy="${py}" rx="${dx?8:10}" ry="${dx?10:8}" fill="${sp.paw||sp.light}" stroke="${sp.line}" stroke-width="3.5"/>`;
-      if (!sp.paw && spKey!=='panda') deco += `<ellipse cx="${px}" cy="${py}" rx="${dx?3.2:4.6}" ry="${dx?4.6:3.2}" fill="#ff9db4"/>`;
-    }
   }
   const h = cells[0];
   const hx = h[0]*100+50, hy = h[1]*100+50;
